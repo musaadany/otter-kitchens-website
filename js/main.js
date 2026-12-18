@@ -48,76 +48,6 @@
 
 
   /* ─────────────────────────────────────────────────
-     LENIS SMOOTH SCROLL (motion only)
-  ───────────────────────────────────────────────── */
-  let lenis = null;
-  safe('lenis', () => {
-    if (!motionOn || typeof window.Lenis === 'undefined') return;
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    window.otterLenis = lenis; // handy for debugging in the console
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  });
-
-
-  /* ─────────────────────────────────────────────────
-     PRELOADER (first visit only, ~1.2s)
-  ───────────────────────────────────────────────── */
-  function finishPreloader() {
-    html.classList.add('pl-done');
-    try { sessionStorage.setItem('otter-visited', '1'); } catch (e) {}
-  }
-
-  safe('preloader', () => {
-    const showPreloader = motionOn && !html.classList.contains('pl-skip');
-    if (!showPreloader) { finishPreloader(); startPage(); return; }
-
-    const preloader = document.getElementById('preloader');
-    lenis && lenis.stop();
-    gsap.timeline({
-      onComplete: () => {
-        gsap.to(preloader, {
-          opacity: 0, duration: 0.45, ease: 'power2.inOut',
-          onComplete: () => { finishPreloader(); lenis && lenis.start(); startPage(); }
-        });
-      }
-    })
-      .to('.preloader-line', { width: '100%', duration: 0.9, ease: 'power2.inOut' }, 0)
-      .to('.pl-logo-img', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.1);
-  });
-
-
-  /* ─────────────────────────────────────────────────
-     CUSTOM CURSOR (fine pointer + motion only)
-  ───────────────────────────────────────────────── */
-  safe('cursor', () => {
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!motionOn || !finePointer || !dot || !ring) return;
-
-    html.classList.add('has-cursor');
-    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      gsap.set(dot, { x: mouseX, y: mouseY });
-    });
-    gsap.ticker.add(() => {
-      ringX += (mouseX - ringX) * 0.14;
-      ringY += (mouseY - ringY) * 0.14;
-      gsap.set(ring, { x: ringX, y: ringY });
-    });
-    document.querySelectorAll('a, button, label, input, textarea').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
-    });
-    document.addEventListener('mouseleave', () => html.classList.add('cursor-out'));
-    document.addEventListener('mouseenter', () => html.classList.remove('cursor-out'));
-  });
-
-
-  /* ─────────────────────────────────────────────────
      NAVBAR + ANCHOR LINKS
   ───────────────────────────────────────────────── */
   safe('navbar', () => {
@@ -136,8 +66,7 @@
         if (!target) return;
         e.preventDefault();
         closeMobileDrawer(false);
-        if (lenis) lenis.scrollTo(target, { offset: -70 });
-        else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         // Move focus for keyboard and screen-reader users.
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
@@ -162,7 +91,6 @@
     hamburger.setAttribute('aria-expanded', 'true');
     hamburger.setAttribute('aria-label', T.closeMenu);
     document.body.classList.add('drawer-open');
-    lenis && lenis.stop();
     drawerClose.focus();
   }
   function closeMobileDrawer(returnFocus = true) {
@@ -174,7 +102,6 @@
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.setAttribute('aria-label', T.openMenu);
     document.body.classList.remove('drawer-open');
-    lenis && lenis.start();
     if (returnFocus) hamburger.focus();
   }
 
@@ -251,14 +178,67 @@
   });
 
   /* ─────────────────────────────────────────────────
-     SCROLL ANIMATIONS — started after the preloader
+     DRAG LABEL — a small "Drag" pill follows the pointer
+     only while it is over a comparison slider. The normal
+     cursor stays everywhere else.
+  ───────────────────────────────────────────────── */
+  safe('drag-label', () => {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const boxes = document.querySelectorAll('[data-compare]');
+    if (!finePointer || !boxes.length) return;
+    const label = document.createElement('div');
+    label.className = 'drag-label';
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = lang === 'ar' ? 'اسحب' : 'Drag';
+    document.body.appendChild(label);
+    const move = (e) => { label.style.left = e.clientX + 'px'; label.style.top = e.clientY + 'px'; };
+    boxes.forEach(box => {
+      box.addEventListener('pointerenter', (e) => { move(e); label.classList.add('is-on'); });
+      box.addEventListener('pointermove', move);
+      box.addEventListener('pointerleave', () => label.classList.remove('is-on'));
+    });
+  });
+
+
+  /* ─────────────────────────────────────────────────
+     OTTER — ducks down while you scroll down, peeks up when
+     you scroll back up or pause. Stays away on the hero,
+     at the very bottom of the page and while the menu is open.
+  ───────────────────────────────────────────────── */
+  safe('otter', () => {
+    const otter = document.getElementById('otter');
+    if (!otter || reduceMotion) return;
+    const footerEnd = document.querySelector('.footer-bottom');
+    let lastY = window.scrollY, idle = null, nearEnd = false;
+    const allowed = () => window.scrollY > window.innerHeight * 0.8 && !nearEnd &&
+      !document.body.classList.contains('drawer-open');
+    const show = () => otter.classList.toggle('is-up', allowed());
+    const hide = () => otter.classList.remove('is-up');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > lastY + 2) hide();          // scrolling down: duck
+      else if (y < lastY - 2) show();     // scrolling up: peek
+      lastY = y;
+      clearTimeout(idle);
+      idle = setTimeout(show, 700);       // paused: peek
+    }, { passive: true });
+    if (footerEnd && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        nearEnd = entry.isIntersecting;
+        if (nearEnd) hide();
+      }).observe(footerEnd);
+    }
+  });
+
+  /* ─────────────────────────────────────────────────
+     SCROLL ANIMATIONS
   ───────────────────────────────────────────────── */
   function startPage() {
     if (!motionOn) return;
 
     safe('hero', () => {
       gsap.to('#heroContent .hero-reveal', {
-        opacity: 1, y: 0, duration: 1.1, stagger: 0.14, ease: 'expo.out', delay: 0.1
+        opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out'
       });
       gsap.to('#heroBg', {
         yPercent: 18, ease: 'none',
@@ -269,8 +249,8 @@
     safe('reveal-up', () => {
       gsap.utils.toArray('.reveal-up').forEach(el => {
         gsap.to(el, {
-          opacity: 1, y: 0, duration: 1, ease: 'expo.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          opacity: 1, y: 0, duration: 0.8, ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true }
         });
       });
       gsap.utils.toArray('.reveal-right').forEach(el => {
@@ -323,7 +303,7 @@
       const mm = gsap.matchMedia();
       mm.add('(min-width: 769px)', () => {
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: '.section-bloom', start: 'top top', end: '+=140%', scrub: 0.8, pin: true }
+          scrollTrigger: { trigger: '.section-bloom', start: 'top top', end: '+=80%', scrub: 0.5, pin: true }
         });
         tl.fromTo('.bloom-glow', { scale: 0 }, { scale: 3.2, ease: 'power1.in', duration: 1 }, 0)
           .fromTo('.section-bloom', { '--bloom-text': '#F5F0E8', '--bloom-em': '#C9A64B' }, { '--bloom-text': '#272B35', '--bloom-em': '#7F6322', duration: 0.5 }, 0.45)
@@ -435,8 +415,7 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   });
 
-  // If GSAP never loaded, the preloader block above already returned early;
-  // make sure the page is in its final state.
-  if (!hasGSAP) finishPreloader();
+  // Start the scroll animations (they do nothing without GSAP).
+  safe('start', startPage);
 
 })();

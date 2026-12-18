@@ -56,9 +56,6 @@ button { background: none; border: none; cursor: pointer; font: inherit; color: 
 input, select, textarea { font: inherit; }
 fieldset { border: 0; min-width: 0; }
 
-/* Custom cursor hides the system one only when JS has turned it on */
-html.has-cursor, html.has-cursor body, html.has-cursor a, html.has-cursor button, html.has-cursor label { cursor: none; }
-
 /* Keyboard focus that is always visible */
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 
@@ -78,54 +75,11 @@ html.has-cursor, html.has-cursor body, html.has-cursor a, html.has-cursor button
 
 
 /* ══════════════════════════════════════════
-   CUSTOM CURSOR
-══════════════════════════════════════════ */
-.cursor-dot, .cursor-ring {
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9999;
-  border-radius: 50%;
-  display: none;
-}
-html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
-html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold); }
-.cursor-ring {
-  width: 36px; height: 36px; margin: -18px 0 0 -18px;
-  border: 1.5px solid rgba(201,166,75,0.6);
-  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), margin 0.25s var(--ease-out), border-color 0.25s, opacity 0.3s;
-}
-.cursor-ring.is-hovering { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: var(--gold); }
-
-
-/* ══════════════════════════════════════════
-   PRELOADER — first visit only, never blocks the page
-══════════════════════════════════════════ */
-#preloader {
-  position: fixed; inset: 0;
-  background: var(--navy);
-  z-index: 9998;
-  display: none;
-  align-items: center; justify-content: center;
-}
-html.motion:not(.pl-skip):not(.pl-done) #preloader { display: flex; }
-.preloader-inner { text-align: center; }
-.pl-logo-img {
-  width: clamp(160px, 25vw, 260px); height: auto;
-  opacity: 0; transform: translateY(20px);
-  object-fit: contain;
-}
-.preloader-progress {
-  margin: 3rem auto 0; width: 120px; height: 1px;
-  background: rgba(255,255,255,0.12); overflow: hidden;
-}
-.preloader-line { display: block; height: 100%; width: 0; background: var(--gold); }
-
-
-/* ══════════════════════════════════════════
    LAYOUT HELPERS
 ══════════════════════════════════════════ */
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
 section { position: relative; }
+section[id] { scroll-margin-top: 70px; }
 
 .eyebrow {
   display: inline-block;
@@ -937,3 +891,42 @@ html[lang="ar"] .drawer-links a { font-size: 1.4rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* ══════════════════════════════════════════
+   DRAG LABEL — appears only over the comparison sliders
+══════════════════════════════════════════ */
+.drag-label {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  pointer-events: none;
+  padding: 0.45rem 0.85rem; border-radius: 100px;
+  background: var(--gold); color: var(--navy);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  opacity: 0; transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  will-change: transform;
+}
+.drag-label.is-on { opacity: 1; transform: translate(-50%, -50%) translate(0, -38px) scale(1); }
+html[lang="ar"] .drag-label { letter-spacing: 0; font-size: 0.8rem; }
+
+/* ══════════════════════════════════════════
+   OTTER — peeks up from the bottom corner when you pause scrolling
+══════════════════════════════════════════ */
+.otter {
+  display: none;
+  position: fixed; bottom: -6px; inset-inline-start: clamp(12px, 3vw, 32px); z-index: 40;
+  width: 92px; pointer-events: none;
+  transform: translateY(110%);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html.js .otter { display: block; }
+.otter svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 -2px 6px rgba(39,43,53,0.18)); }
+.otter.is-up { transform: translateY(0); }
+.otter.is-up .otter-head { animation: otter-tilt 4.5s ease-in-out 0.6s infinite; }
+.otter-head { transform-origin: 60px 95px; transform-box: view-box; }
+.otter-eyes { transform-origin: 60px 56px; transform-box: view-box; animation: otter-blink 5s infinite; }
+@keyframes otter-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes otter-tilt { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
+@media (max-width: 768px) { .otter { width: 64px; } }
+@media (prefers-reduced-motion: reduce) { .otter { display: none !important; } }

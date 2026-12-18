@@ -38,18 +38,17 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
-  <!-- Runs before paint: flags JS, decides on motion and the preloader, and sets failsafes -->
+  <!-- Runs before paint: flags JS and motion, and sets a failsafe -->
   <script>
     (function () {
       var h = document.documentElement;
       h.classList.remove('no-js'); h.classList.add('js');
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce) h.classList.add('motion');
-      try { if (reduce || sessionStorage.getItem('otter-visited')) h.classList.add('pl-skip'); } catch (e) {}
-      // Failsafe: if the scripts have not started the page within 3.5s, show everything.
+      // Failsafe: if the scripts have not started the page within 3s, show everything.
       setTimeout(function () {
-        if (!h.classList.contains('motion-ready')) { h.classList.remove('motion'); h.classList.add('pl-done'); }
-      }, 3500);
+        if (!h.classList.contains('motion-ready')) h.classList.remove('motion');
+      }, 3000);
     })();
   </script>
 
@@ -81,13 +80,22 @@
         },
         "areaServed": { "@type": "Country", "name": "مصر" },
         "knowsAbout": ["مطابخ تفصيل", "مطابخ شيكر", "دريسنج روم", "دواليب ملابس", "وحدات تلفزيون", "أعمال نجارة داخلية"],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+201041414146",
-          "contactType": "sales",
-          "areaServed": "EG",
-          "availableLanguage": ["ar", "en"]
-        },
+        "contactPoint": [
+        {
+            "@type": "ContactPoint",
+            "telephone": "+201041414146",
+            "contactType": "sales",
+            "areaServed": "EG",
+            "availableLanguage": ["ar", "en"]
+          },
+        {
+            "@type": "ContactPoint",
+            "telephone": "+201125105264",
+            "contactType": "sales",
+            "areaServed": "EG",
+            "availableLanguage": ["ar", "en"]
+          }
+        ],
         "sameAs": [
           "https://www.instagram.com/otterkitchens.me/",
           "https://www.facebook.com/otterkitchens.me"
@@ -117,22 +125,6 @@
 <body>
 
   <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
-
-  <!-- ─── Custom Cursor (only shown when JS enables it) ─── -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
-  <!-- ─── Preloader (first visit only) ─── -->
-  <div id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-logo">
-        <img src="/assets/logo.svg" alt="" class="pl-logo-img" width="260" height="125" />
-      </div>
-      <div class="preloader-progress">
-        <span class="preloader-line"></span>
-      </div>
-    </div>
-  </div>
 
   <!-- ─── Navigation ─── -->
   <nav id="navbar" aria-label="القائمة الرئيسية">
@@ -173,6 +165,7 @@
     </ul>
     <div class="drawer-contact">
       <a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a>
+      <a href="tel:+201125105264"><bdi dir="ltr">+20 112 510 5264</bdi></a>
       <a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a>
       <p>أرابيلا بلازا، القاهرة الجديدة</p>
     </div>
@@ -386,24 +379,24 @@
     </div>
 
     <div class="kitchens-grid">
-      <a href="#contact" class="kitchen-card card-reveal" data-style="Modern Mediterranean" aria-label="استفسر عن مطبخ متوسطي عصري">
+      <a href="#contact" class="kitchen-card card-reveal" data-style="New Classic" aria-label="استفسر عن مطبخ نيو كلاسيك">
         <div class="img-frame">
           <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=800&h=1000&q=80" alt="صنبور من النحاس المطفي فوق سطح حجري أبيض مع خزائن شيكر رمادية" loading="lazy" width="800" height="1000" />
         </div>
         <div class="kitchen-card-overlay">
           <span class="kitchen-card-number">01</span>
-          <h3 class="kitchen-card-title">متوسطي عصري</h3>
+          <h3 class="kitchen-card-title">نيو كلاسيك</h3>
           <span class="kitchen-card-cta">استفسر <span aria-hidden="true">←</span></span>
         </div>
       </a>
 
-      <a href="#contact" class="kitchen-card card-reveal" data-style="Classic White" aria-label="استفسر عن مطبخ أبيض كلاسيكي">
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Modern" aria-label="استفسر عن مطبخ مودرن">
         <div class="img-frame">
           <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&h=1000&q=80" alt="مطبخ أبيض بالكامل بأرفف خشبية مفتوحة وجزيرة بيضاء" loading="lazy" width="800" height="1000" />
         </div>
         <div class="kitchen-card-overlay">
           <span class="kitchen-card-number">02</span>
-          <h3 class="kitchen-card-title">أبيض كلاسيكي</h3>
+          <h3 class="kitchen-card-title">مودرن</h3>
           <span class="kitchen-card-cta">استفسر <span aria-hidden="true">←</span></span>
         </div>
       </a>
@@ -588,6 +581,7 @@
               <div>
                 <strong>الهاتف / واتساب</strong>
                 <p><a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a></p>
+                <p><a href="tel:+201125105264"><bdi dir="ltr">+20 112 510 5264</bdi></a></p>
               </div>
             </li>
             <li class="contact-detail-item">
@@ -712,6 +706,7 @@
           <h2 class="footer-heading">تواصل</h2>
           <ul class="footer-links footer-contact-links">
             <li><a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a></li>
+            <li><a href="tel:+201125105264"><bdi dir="ltr">+20 112 510 5264</bdi></a></li>
             <li><a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a></li>
             <li>أرابيلا بلازا، القاهرة الجديدة، مصر</li>
           </ul>
@@ -724,6 +719,35 @@
     </div>
   </footer>
 
+  <!-- ─── Otter: peeks up when you pause, ducks down while you scroll ─── -->
+  <div class="otter" id="otter" aria-hidden="true">
+    <svg viewBox="0 0 120 104" width="120" height="104" focusable="false">
+      <g class="otter-head">
+        <ellipse cx="17" cy="52" rx="6.5" ry="5.5" fill="#5E412D"/>
+        <ellipse cx="103" cy="52" rx="6.5" ry="5.5" fill="#5E412D"/>
+        <path d="M60 22C30 22 15 40 15 62c0 20 18 34 45 34s45-14 45-34c0-22-15-40-45-40z" fill="#7D5A3F"/>
+        <path d="M60 30c-14 0-24 6-28 14 8-4 17-6 28-6s20 2 28 6c-4-8-14-14-28-14z" fill="#8E6A4D" opacity="0.6"/>
+        <ellipse cx="60" cy="76" rx="29" ry="19" fill="#EADBC4"/>
+        <circle cx="49" cy="75" r="11" fill="#F2E7D6"/>
+        <circle cx="71" cy="75" r="11" fill="#F2E7D6"/>
+        <g class="otter-eyes">
+          <circle cx="42" cy="55" r="4.6" fill="#272B35"/><circle cx="43.5" cy="53.5" r="1.5" fill="#fff"/>
+          <circle cx="78" cy="55" r="4.6" fill="#272B35"/><circle cx="79.5" cy="53.5" r="1.5" fill="#fff"/>
+        </g>
+        <path d="M52.5 64.5h15c1.8 0 2.6 2 1.4 3.3l-5.6 5.4a4.7 4.7 0 0 1-6.6 0l-5.6-5.4c-1.2-1.3-.4-3.3 1.4-3.3z" fill="#272B35"/>
+        <path d="M60 74v3.5c0 2.5-2.2 4.2-5 3.6M60 77.5c0 2.5 2.2 4.2 5 3.6" fill="none" stroke="#272B35" stroke-width="1.5" stroke-linecap="round"/>
+        <g fill="#B08F75"><circle cx="45" cy="72" r=".9"/><circle cx="48" cy="77" r=".9"/><circle cx="44" cy="79" r=".9"/><circle cx="75" cy="72" r=".9"/><circle cx="72" cy="77" r=".9"/><circle cx="76" cy="79" r=".9"/></g>
+        <path d="M40 74l-19-4M40 78l-18 1M41 82l-16 5M80 74l19-4M80 78l18 1M79 82l16 5" stroke="#9C7C63" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="33" cy="66" r="4.5" fill="#E7A58C" opacity="0.4"/>
+        <circle cx="87" cy="66" r="4.5" fill="#E7A58C" opacity="0.4"/>
+      </g>
+      <g class="otter-paws" fill="#5E412D">
+        <ellipse cx="34" cy="99" rx="13" ry="7.5"/><ellipse cx="86" cy="99" rx="13" ry="7.5"/>
+      </g>
+      <path d="M29 96v5M34 95v6M39 96v5M81 96v5M86 95v6M91 96v5" stroke="#3F2A1C" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
   <!-- ─── WhatsApp Floating Button ─── -->
   <a href="https://wa.me/201041414146?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Otter%20Kitchens%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="تحدّث معنا على واتساب">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -733,7 +757,6 @@
   <!-- Libraries: pinned versions with integrity checks. The page works without them. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
 
   <script src="/js/main.js"></script>
 </body>
