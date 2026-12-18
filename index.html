@@ -1,41 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Otter Kitchens — Bespoke Mediterranean Interiors, Egypt</title>
-  <meta name="description" content="Otter Kitchens crafts bespoke Mediterranean kitchens, dressing rooms, and interiors in Egypt. Designed and produced in New Cairo." />
-  <meta name="keywords" content="luxury kitchens Egypt, bespoke kitchens Cairo, Mediterranean kitchens, kitchen design Egypt, dressing rooms Cairo" />
-  <meta property="og:title" content="Otter Kitchens" />
-  <meta property="og:description" content="Bespoke Mediterranean kitchens & interiors. Designed and produced in Egypt." />
-  <meta property="og:url" content="https://www.otterkitchens.com" />
+  <meta name="description" content="Otter Kitchens designs, produces and installs bespoke kitchens, dressing rooms and interiors in Egypt, from our studio in New Cairo." />
+  <meta name="theme-color" content="#1E2435" />
+  <link rel="canonical" href="https://www.otterkitchens.com/" />
+
+  <!-- Sharing -->
   <meta property="og:type" content="website" />
-  <link rel="canonical" href="https://www.otterkitchens.com" />
+  <meta property="og:site_name" content="Otter Kitchens" />
+  <meta property="og:title" content="Otter Kitchens — Bespoke Mediterranean Interiors" />
+  <meta property="og:description" content="Bespoke kitchens and interiors, designed, produced and installed in New Cairo, Egypt." />
+  <meta property="og:url" content="https://www.otterkitchens.com/" />
+  <meta property="og:image" content="https://www.otterkitchens.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Otter Kitchens logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Otter Kitchens — Bespoke Mediterranean Interiors" />
+  <meta name="twitter:description" content="Bespoke kitchens and interiors, designed, produced and installed in New Cairo, Egypt." />
+  <meta name="twitter:image" content="https://www.otterkitchens.com/assets/og-image.jpg" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <!-- Runs before paint: flags JS, decides on motion and the preloader, and sets failsafes -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.remove('no-js'); h.classList.add('js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) h.classList.add('motion');
+      try { if (reduce || sessionStorage.getItem('otter-visited')) h.classList.add('pl-skip'); } catch (e) {}
+      // Failsafe: if the scripts have not started the page within 3.5s, show everything.
+      setTimeout(function () {
+        if (!h.classList.contains('motion-ready')) { h.classList.remove('motion'); h.classList.add('pl-done'); }
+      }, 3500);
+    })();
+  </script>
+
+  <!-- Local business details for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Otter Kitchens",
+    "url": "https://www.otterkitchens.com/",
+    "logo": "https://www.otterkitchens.com/assets/og-image.jpg",
+    "image": "https://www.otterkitchens.com/assets/og-image.jpg",
+    "description": "Bespoke kitchens, dressing rooms and interiors, designed, produced and installed in New Cairo, Egypt.",
+    "telephone": "+201041414146",
+    "email": "info@otterkitchens.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Arabella Plaza",
+      "addressLocality": "New Cairo",
+      "addressRegion": "Cairo Governorate",
+      "addressCountry": "EG"
+    },
+    "areaServed": "Egypt",
+    "sameAs": [
+      "https://www.instagram.com/otterkitchens.me/",
+      "https://www.facebook.com/otterkitchens.me"
+    ]
+  }
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Swiper CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <!-- GLightbox CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-
-  <!-- Main CSS -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- ─── Custom Cursor ─── -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ─── Preloader ─── -->
-  <div id="preloader">
+  <!-- ─── Custom Cursor (only shown when JS enables it) ─── -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ─── Preloader (first visit only) ─── -->
+  <div id="preloader" aria-hidden="true">
     <div class="preloader-inner">
       <div class="preloader-logo">
-        <img src="assets/logo.svg" alt="Otter Kitchens" class="pl-logo-img" />
+        <img src="assets/logo.svg" alt="" class="pl-logo-img" width="260" height="125" />
       </div>
       <div class="preloader-progress">
         <span class="preloader-line"></span>
@@ -44,25 +99,25 @@
   </div>
 
   <!-- ─── Navigation ─── -->
-  <nav id="navbar">
+  <nav id="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo">
-        <img src="assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" />
+      <a href="#hero" class="nav-logo" aria-label="Otter Kitchens, back to top">
+        <img src="assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" width="100" height="48" />
       </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#kitchens" class="nav-link">Kitchens</a></li>
         <li><a href="#collections" class="nav-link">Collections</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
         <li><a href="#contact" class="nav-link nav-cta">Book a Consultation</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="https://wa.me/201041414146" target="_blank" rel="noopener" class="nav-whatsapp" aria-label="WhatsApp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <a href="https://wa.me/201041414146" target="_blank" rel="noopener" class="nav-whatsapp" aria-label="Chat on WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
-        <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -70,29 +125,34 @@
   </nav>
 
   <!-- Mobile Nav Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <button class="drawer-close" id="drawerClose" aria-label="Close">&#x2715;</button>
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">&#x2715;</button>
     <ul class="drawer-links">
       <li><a href="#kitchens">Kitchens</a></li>
       <li><a href="#collections">Collections</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
       <li><a href="#contact">Book a Consultation</a></li>
     </ul>
     <div class="drawer-contact">
-      <p>+20 104 141 4146</p>
-      <p>info@otterkitchens.com</p>
+      <a href="tel:+201041414146">+20 104 141 4146</a>
+      <a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a>
       <p>Arabella Plaza, New Cairo</p>
     </div>
   </div>
   <div class="drawer-overlay" id="drawerOverlay"></div>
 
+  <main id="main">
+
   <!-- ─── Hero ─── -->
-  <section id="hero">
+  <section id="hero" aria-label="Introduction">
     <div class="hero-bg" id="heroBg">
       <img
-        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85"
-        alt="Luxury kitchen by Otter Kitchens"
+        src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80"
+        srcset="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=960&q=75 960w,
+                https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80 1920w"
+        sizes="100vw"
+        alt="A two-tone Shaker kitchen with brass handles and open shelving"
         class="hero-img"
         fetchpriority="high"
       />
@@ -105,13 +165,13 @@
         <em>Craft</em> Meets<br />
         Everyday Living
       </h1>
-      <p class="hero-sub hero-reveal">Bespoke kitchens &amp; interiors — designed and produced in Egypt.</p>
+      <p class="hero-sub hero-reveal">Bespoke kitchens &amp; interiors — designed, produced and installed in Egypt.</p>
       <div class="hero-actions hero-reveal">
         <a href="#kitchens" class="btn btn-outline">Explore Kitchens</a>
         <a href="#contact" class="btn btn-gold">Book a Consultation</a>
       </div>
     </div>
-    <a href="#about" class="hero-scroll" aria-label="Scroll down">
+    <a href="#about" class="hero-scroll" aria-label="Scroll to our story">
       <span class="scroll-label">Scroll</span>
       <span class="scroll-dot"></span>
     </a>
@@ -124,47 +184,57 @@
         <div class="about-text">
           <span class="eyebrow reveal-up">Our Story</span>
           <h2 class="h2 reveal-up">Crafted with<br /><em>intention.</em><br />Built to last.</h2>
-          <p class="body-text reveal-up">
+          <p class="body-text lit-text">
             Otter Kitchens was born from a belief that your home deserves more than a catalogue.
             Every kitchen, every dressing room, every detail is drawn from the warmth of Mediterranean
             craft — refined for the contemporary Egyptian home.
           </p>
-          <p class="body-text reveal-up">
+          <p class="body-text lit-text">
             Founded by Salma Elsaadany and Marcelle Saweris at Arabella Plaza, New Cairo,
             we design, produce, and install entirely in-house — so quality is never left to chance.
           </p>
           <a href="#contact" class="btn btn-outline-dark reveal-up">Start Your Project</a>
         </div>
         <div class="about-image reveal-right">
-          <img
-            src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=900&q=85"
-            alt="Elegant kitchen interior"
-            loading="lazy"
-          />
-          <div class="about-image-accent"></div>
+          <div class="img-frame">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80"
+              alt="Cooking at a white stone counter in a bright, light-filled kitchen"
+              loading="lazy" width="900" height="1100"
+            />
+          </div>
+          <div class="about-image-accent" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- Stats -->
-      <div class="stats-row">
-        <div class="stat-item reveal-up">
-          <span class="stat-number" data-target="500">0</span>
-          <span class="stat-plus">+</span>
-          <span class="stat-label">Projects Completed</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item reveal-up">
-          <span class="stat-number" data-target="10">0</span>
-          <span class="stat-plus">+</span>
-          <span class="stat-label">Years of Craft</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item reveal-up">
-          <span class="stat-number" data-target="100">0</span>
-          <span class="stat-plus">%</span>
-          <span class="stat-label">In-House Production</span>
-        </div>
-      </div>
+      <!-- What we do, end to end -->
+      <ul class="pillars-row">
+        <li class="pillar reveal-up">
+          <span class="pillar-num">01</span>
+          <span class="pillar-title">Designed</span>
+          <span class="pillar-label">in our New Cairo studio</span>
+        </li>
+        <li class="pillar reveal-up">
+          <span class="pillar-num">02</span>
+          <span class="pillar-title">Produced</span>
+          <span class="pillar-label">in our own facility</span>
+        </li>
+        <li class="pillar reveal-up">
+          <span class="pillar-num">03</span>
+          <span class="pillar-title">Installed</span>
+          <span class="pillar-label">by our own team</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── Light bloom: navy → cream ─── -->
+  <section class="section-bloom" id="craft" aria-label="Our approach">
+    <div class="bloom-glow" aria-hidden="true"></div>
+    <div class="bloom-inner">
+      <p class="bloom-line bloom-line-1">From the first sketch</p>
+      <p class="bloom-line bloom-line-2"><em>to the last handle.</em></p>
+      <p class="bloom-sub">Every Otter piece is drawn, built and fitted by the same team.</p>
     </div>
   </section>
 
@@ -172,66 +242,45 @@
   <section id="kitchens" class="section-kitchens">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="eyebrow">Our Signature Work</span>
+        <span class="eyebrow">Styles We Craft</span>
         <h2 class="h2">Our <em>Kitchens</em></h2>
-        <p class="section-sub">Six distinct styles — each crafted to your space, your taste, your life.</p>
+        <p class="section-sub">Every kitchen is drawn for one space and one family. These are the directions most of our clients start from.</p>
       </div>
     </div>
 
     <div class="kitchens-grid">
-      <div class="kitchen-card reveal-scale" data-style="Modern Mediterranean">
-        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&h=900&q=80" alt="Modern Mediterranean kitchen" loading="lazy" />
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Modern Mediterranean" aria-label="Enquire about a Modern Mediterranean kitchen">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=800&h=1000&q=80" alt="Brushed-brass tap over a white stone counter with grey Shaker cabinets" loading="lazy" width="800" height="1000" />
+        </div>
         <div class="kitchen-card-overlay">
           <span class="kitchen-card-number">01</span>
           <h3 class="kitchen-card-title">Modern Mediterranean</h3>
-          <span class="kitchen-card-arrow">→</span>
+          <span class="kitchen-card-cta">Enquire <span aria-hidden="true">→</span></span>
         </div>
-      </div>
+      </a>
 
-      <div class="kitchen-card kitchen-card-tall reveal-scale" data-style="Classic White">
-        <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=800&h=1200&q=80" alt="Classic white kitchen" loading="lazy" />
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Classic White" aria-label="Enquire about a Classic White kitchen">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&h=1000&q=80" alt="All-white kitchen with open wooden shelves and a white island" loading="lazy" width="800" height="1000" />
+        </div>
         <div class="kitchen-card-overlay">
           <span class="kitchen-card-number">02</span>
           <h3 class="kitchen-card-title">Classic White</h3>
-          <span class="kitchen-card-arrow">→</span>
+          <span class="kitchen-card-cta">Enquire <span aria-hidden="true">→</span></span>
         </div>
-      </div>
+      </a>
 
-      <div class="kitchen-card reveal-scale" data-style="Dark & Moody">
-        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&h=900&q=80" alt="Dark moody kitchen" loading="lazy" />
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Two-Tone Shaker" aria-label="Enquire about a Two-Tone Shaker kitchen">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=800&h=1000&q=80" alt="Charcoal lower cabinets and white upper units in a Shaker kitchen" loading="lazy" width="800" height="1000" />
+        </div>
         <div class="kitchen-card-overlay">
           <span class="kitchen-card-number">03</span>
-          <h3 class="kitchen-card-title">Dark &amp; Moody</h3>
-          <span class="kitchen-card-arrow">→</span>
+          <h3 class="kitchen-card-title">Two-Tone Shaker</h3>
+          <span class="kitchen-card-cta">Enquire <span aria-hidden="true">→</span></span>
         </div>
-      </div>
-
-      <div class="kitchen-card kitchen-card-wide reveal-scale" data-style="Open-Plan">
-        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1200&h=700&q=80" alt="Open plan kitchen" loading="lazy" />
-        <div class="kitchen-card-overlay">
-          <span class="kitchen-card-number">04</span>
-          <h3 class="kitchen-card-title">Open-Plan</h3>
-          <span class="kitchen-card-arrow">→</span>
-        </div>
-      </div>
-
-      <div class="kitchen-card reveal-scale" data-style="Handleless">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&h=900&q=80" alt="Handleless kitchen" loading="lazy" />
-        <div class="kitchen-card-overlay">
-          <span class="kitchen-card-number">05</span>
-          <h3 class="kitchen-card-title">Handleless</h3>
-          <span class="kitchen-card-arrow">→</span>
-        </div>
-      </div>
-
-      <div class="kitchen-card reveal-scale" data-style="Island Kitchens">
-        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&h=900&q=80" alt="Island kitchen" loading="lazy" />
-        <div class="kitchen-card-overlay">
-          <span class="kitchen-card-number">06</span>
-          <h3 class="kitchen-card-title">Island Kitchens</h3>
-          <span class="kitchen-card-arrow">→</span>
-        </div>
-      </div>
+      </a>
     </div>
 
     <div class="kitchens-cta reveal-up">
@@ -245,77 +294,41 @@
       <div class="section-header reveal-up">
         <span class="eyebrow">More Than Kitchens</span>
         <h2 class="h2">Beyond the <em>Kitchen</em></h2>
-        <p class="section-sub">We bring the same obsessive craft to every room in your home.</p>
+        <p class="section-sub">We bring the same craft to every room in your home.</p>
       </div>
-    </div>
 
-    <div class="swiper collections-swiper" id="collectionsSwiper">
-      <div class="swiper-wrapper">
-
-        <div class="swiper-slide collection-card">
-          <div class="collection-img-wrap">
-            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=700&h=800&q=80" alt="Dressing room" loading="lazy" />
-          </div>
-          <div class="collection-info">
-            <span class="collection-icon">✦</span>
-            <h3>Dressing Rooms</h3>
-            <p>Walk-in wardrobes and dressing areas designed around your lifestyle — every rail, shelf, and drawer considered.</p>
-            <a href="#contact" class="collection-link">Enquire <span>→</span></a>
-          </div>
-        </div>
-
-        <div class="swiper-slide collection-card">
-          <div class="collection-img-wrap">
-            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&h=800&q=80" alt="TV unit" loading="lazy" />
-          </div>
-          <div class="collection-info">
-            <span class="collection-icon">✦</span>
-            <h3>TV Units</h3>
-            <p>Statement living-room pieces that frame your space — from minimalist floating panels to full-wall entertainment walls.</p>
-            <a href="#contact" class="collection-link">Enquire <span>→</span></a>
-          </div>
-        </div>
-
-        <div class="swiper-slide collection-card">
-          <div class="collection-img-wrap">
-            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&h=800&q=80" alt="Walk-in wardrobe" loading="lazy" />
-          </div>
-          <div class="collection-info">
-            <span class="collection-icon">✦</span>
-            <h3>Walk-in Wardrobes</h3>
-            <p>Custom storage systems with integrated lighting, velvet linings, and hardware chosen to match your aesthetic.</p>
-            <a href="#contact" class="collection-link">Enquire <span>→</span></a>
-          </div>
-        </div>
-
-        <div class="swiper-slide collection-card">
-          <div class="collection-img-wrap">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&h=800&q=80" alt="Home library" loading="lazy" />
-          </div>
-          <div class="collection-info">
-            <span class="collection-icon">✦</span>
-            <h3>Home Libraries</h3>
-            <p>Floor-to-ceiling bespoke shelving, study nooks, and reading rooms that make your books a centrepiece.</p>
-            <a href="#contact" class="collection-link">Enquire <span>→</span></a>
-          </div>
-        </div>
-
-        <div class="swiper-slide collection-card">
-          <div class="collection-img-wrap">
-            <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&h=800&q=80" alt="Bathroom vanity" loading="lazy" />
-          </div>
-          <div class="collection-info">
-            <span class="collection-icon">✦</span>
-            <h3>Bathroom Vanities</h3>
-            <p>Custom vanity units, mirror cabinets, and bathroom furniture built with water-resistant precision and elegance.</p>
-            <a href="#contact" class="collection-link">Enquire <span>→</span></a>
-          </div>
-        </div>
-
-      </div>
-      <div class="swiper-pagination collections-pagination"></div>
-      <div class="swiper-button-prev collections-prev"></div>
-      <div class="swiper-button-next collections-next"></div>
+      <ol class="collections-list">
+        <li class="collection-row reveal-up" id="dressing-rooms">
+          <span class="collection-num">01</span>
+          <h3 class="collection-title">Dressing Rooms</h3>
+          <p class="collection-desc">Walk-in dressing areas designed around your routine — every rail, shelf and drawer considered.</p>
+          <a href="#contact" class="collection-link" aria-label="Enquire about dressing rooms">Enquire <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="wardrobes">
+          <span class="collection-num">02</span>
+          <h3 class="collection-title">Walk-in Wardrobes</h3>
+          <p class="collection-desc">Custom storage with integrated lighting, soft linings and hardware chosen to match your home.</p>
+          <a href="#contact" class="collection-link" aria-label="Enquire about walk-in wardrobes">Enquire <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="tv-units">
+          <span class="collection-num">03</span>
+          <h3 class="collection-title">TV Units</h3>
+          <p class="collection-desc">Living-room pieces that frame your space — from floating panels to full media walls.</p>
+          <a href="#contact" class="collection-link" aria-label="Enquire about TV units">Enquire <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="libraries">
+          <span class="collection-num">04</span>
+          <h3 class="collection-title">Home Libraries</h3>
+          <p class="collection-desc">Floor-to-ceiling shelving, study nooks and reading rooms that make your books a centrepiece.</p>
+          <a href="#contact" class="collection-link" aria-label="Enquire about home libraries">Enquire <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="vanities">
+          <span class="collection-num">05</span>
+          <h3 class="collection-title">Bathroom Vanities</h3>
+          <p class="collection-desc">Vanity units, mirror cabinets and bathroom furniture built to handle water and daily use.</p>
+          <a href="#contact" class="collection-link" aria-label="Enquire about bathroom vanities">Enquire <span aria-hidden="true">→</span></a>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -330,271 +343,81 @@
 
       <div class="process-layout">
 
-        <!-- Sticky image panel -->
-        <div class="process-image-panel">
-          <div class="process-img-wrap">
-            <img class="process-img active" data-step="1"
-              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
-              alt="Site measurement" />
-            <img class="process-img" data-step="2"
-              src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?auto=format&fit=crop&w=900&q=80"
-              alt="Kitchen design drawings" />
-            <img class="process-img" data-step="3"
-              src="https://images.unsplash.com/photo-1617791160536-598cf32026fb?auto=format&fit=crop&w=900&q=80"
-              alt="3D modelling on screen" />
-            <img class="process-img" data-step="4"
-              src="https://images.unsplash.com/photo-1565536421961-1c5c3a5efc0a?auto=format&fit=crop&w=900&q=80"
-              alt="In-house production workshop" />
-            <img class="process-img" data-step="5"
-              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80"
-              alt="Kitchen installation" />
-            <div class="process-img-overlay"></div>
+        <!-- Sticky panel: the current step, set large -->
+        <div class="process-image-panel" aria-hidden="true">
+          <div class="process-panel-stack">
+            <div class="process-panel-item active" data-step="1"><span class="ppi-num">01</span><span class="ppi-title">Measure</span></div>
+            <div class="process-panel-item" data-step="2"><span class="ppi-num">02</span><span class="ppi-title">Design</span></div>
+            <div class="process-panel-item" data-step="3"><span class="ppi-num">03</span><span class="ppi-title">Visualise</span></div>
+            <div class="process-panel-item" data-step="4"><span class="ppi-num">04</span><span class="ppi-title">Produce</span></div>
+            <div class="process-panel-item" data-step="5"><span class="ppi-num">05</span><span class="ppi-title">Install</span></div>
           </div>
+          <div class="process-progress"><span class="process-progress-bar"></span></div>
           <div class="process-step-counter">
             <span class="process-current">01</span><span class="process-total"> / 05</span>
           </div>
         </div>
 
         <!-- Scrollable steps -->
-        <div class="process-steps-list">
+        <ol class="process-steps-list">
 
-          <div class="process-step active" data-step="1">
-            <div class="process-step-num">01</div>
+          <li class="process-step active" data-step="1">
+            <div class="process-step-num" aria-hidden="true">01</div>
             <div class="process-step-body">
               <h3 class="process-step-title">Site Measurement</h3>
-              <p class="process-step-desc">We visit your space and take precision measurements of every wall, ceiling, and corner — the exact foundation every great kitchen is built on.</p>
+              <p class="process-step-desc">We visit your space and measure every wall, ceiling and corner precisely — the foundation every kitchen is built on.</p>
             </div>
-          </div>
+          </li>
 
-          <div class="process-step" data-step="2">
-            <div class="process-step-num">02</div>
+          <li class="process-step" data-step="2">
+            <div class="process-step-num" aria-hidden="true">02</div>
             <div class="process-step-body">
               <h3 class="process-step-title">Design</h3>
-              <p class="process-step-desc">Our designers sketch, refine, and present you with detailed plans and material boards tailored to your aesthetic — no two kitchens alike.</p>
+              <p class="process-step-desc">Our designers sketch, refine and present detailed plans and material boards tailored to your taste — no two kitchens alike.</p>
             </div>
-          </div>
+          </li>
 
-          <div class="process-step" data-step="3">
-            <div class="process-step-num">03</div>
+          <li class="process-step" data-step="3">
+            <div class="process-step-num" aria-hidden="true">03</div>
             <div class="process-step-body">
               <h3 class="process-step-title">3D Modelling</h3>
-              <p class="process-step-desc">Photorealistic renders bring your kitchen to life before a single panel is cut — walk through your space digitally and approve every detail.</p>
+              <p class="process-step-desc">Photorealistic renders show your kitchen before a single panel is cut, so you can approve every detail.</p>
             </div>
-          </div>
+          </li>
 
-          <div class="process-step" data-step="4">
-            <div class="process-step-num">04</div>
+          <li class="process-step" data-step="4">
+            <div class="process-step-num" aria-hidden="true">04</div>
             <div class="process-step-body">
               <h3 class="process-step-title">In-House Production</h3>
-              <p class="process-step-desc">Every cabinet, shelf, and surface is manufactured in our own New Cairo facility. Zero outsourcing. Complete quality control from first cut to final finish.</p>
+              <p class="process-step-desc">Every cabinet, shelf and surface is made in our own New Cairo facility, with quality control from first cut to final finish.</p>
             </div>
-          </div>
+          </li>
 
-          <div class="process-step" data-step="5">
-            <div class="process-step-num">05</div>
+          <li class="process-step" data-step="5">
+            <div class="process-step-num" aria-hidden="true">05</div>
             <div class="process-step-body">
               <h3 class="process-step-title">Installation</h3>
-              <p class="process-step-desc">Our certified installation team fits everything with surgical precision. We clean up, walk you through every feature, and only leave when you're completely satisfied.</p>
+              <p class="process-step-desc">Our own installation team fits everything with care. We clean up, walk you through every feature, and only leave when you're completely satisfied.</p>
             </div>
-          </div>
+          </li>
 
-        </div>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- ─── Gallery ─── -->
-  <section id="gallery" class="section-gallery">
-    <div class="container">
-      <div class="section-header reveal-up">
+  <!-- ─── Portfolio ─── -->
+  <section id="portfolio" class="section-portfolio">
+    <div class="container portfolio-inner">
+      <div class="reveal-up">
         <span class="eyebrow">Portfolio</span>
-        <h2 class="h2">Our <em>Work</em></h2>
+        <h2 class="h2">See our latest <em>installations</em></h2>
+        <p class="section-sub">We share finished kitchens, wardrobes and TV units on Instagram as they're installed.</p>
       </div>
-    </div>
-
-    <div class="gallery-grid" id="galleryGrid">
-      <a href="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1400&q=90" class="gallery-item glightbox reveal-scale" data-gallery="otter" data-description="Modern Mediterranean Kitchen">
-        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&h=700&q=80" alt="Kitchen project 1" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=90" class="gallery-item gallery-item-wide glightbox reveal-scale" data-gallery="otter" data-description="Handleless Kitchen, New Cairo">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&h=600&q=80" alt="Kitchen project 2" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1400&q=90" class="gallery-item gallery-item-tall glightbox reveal-scale" data-gallery="otter" data-description="Classic White Kitchen">
-        <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=600&h=900&q=80" alt="Kitchen project 3" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1400&q=90" class="gallery-item glightbox reveal-scale" data-gallery="otter" data-description="Open-Plan Kitchen & Dining">
-        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=600&h=700&q=80" alt="Kitchen project 4" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=90" class="gallery-item glightbox reveal-scale" data-gallery="otter" data-description="Custom Dressing Room">
-        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&h=700&q=80" alt="Dressing room project" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=1400&q=90" class="gallery-item gallery-item-wide glightbox reveal-scale" data-gallery="otter" data-description="Dark & Moody Kitchen, Maadi">
-        <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=900&h=600&q=80" alt="Kitchen project 6" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=90" class="gallery-item glightbox reveal-scale" data-gallery="otter" data-description="Living Room TV Unit">
-        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&h=700&q=80" alt="TV unit project" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-      <a href="https://images.unsplash.com/photo-1556909190-10cdc9e6d8ae?auto=format&fit=crop&w=1400&q=90" class="gallery-item glightbox reveal-scale" data-gallery="otter" data-description="Island Kitchen, New Cairo">
-        <img src="https://images.unsplash.com/photo-1556909190-10cdc9e6d8ae?auto=format&fit=crop&w=600&h=700&q=80" alt="Kitchen project 8" loading="lazy" />
-        <div class="gallery-item-hover"><span>View</span></div>
-      </a>
-    </div>
-
-    <div class="gallery-cta reveal-up">
-      <a href="https://www.instagram.com/otterkitchens.me" target="_blank" rel="noopener" class="btn btn-outline-dark">
-        View Full Portfolio on Instagram ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- ─── Drawings ─── -->
-  <section id="drawings" class="section-drawings">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="eyebrow">Design Process</span>
-        <h2 class="h2">From Concept <em>to Creation</em></h2>
-        <p class="section-sub">Every Otter kitchen begins as a sketch and evolves through precision design into reality.</p>
-      </div>
-      <div class="drawings-grid">
-        <div class="drawing-card reveal-scale">
-          <div class="drawing-img-wrap">
-            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&h=520&q=80" alt="Kitchen concept sketch" loading="lazy" />
-          </div>
-          <div class="drawing-label"><span class="drawing-num">01</span>Concept Sketch</div>
-        </div>
-        <div class="drawing-card reveal-scale">
-          <div class="drawing-img-wrap">
-            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=700&h=520&q=80" alt="Technical CAD drawing" loading="lazy" />
-          </div>
-          <div class="drawing-label"><span class="drawing-num">02</span>Technical Drawing</div>
-        </div>
-        <div class="drawing-card reveal-scale">
-          <div class="drawing-img-wrap">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&h=520&q=80" alt="Photorealistic 3D render" loading="lazy" />
-          </div>
-          <div class="drawing-label"><span class="drawing-num">03</span>3D Visualisation</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Video ─── -->
-  <section id="video" class="section-video">
-    <div class="container">
-      <div class="section-header section-header-light reveal-up">
-        <span class="eyebrow eyebrow-gold">Watch Our Process</span>
-        <h2 class="h2 h2-light">From <em>Drawing</em> to Reality</h2>
-        <p class="section-sub section-sub-light">See how a kitchen transforms from a 2D plan into a fully realised space.</p>
-      </div>
-      <div class="video-wrapper reveal-up">
-        <video autoplay muted loop playsinline>
-          <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4" />
-        </video>
-        <div class="video-overlay">
-          <div class="video-overlay-text">
-            <span class="eyebrow eyebrow-gold">Otter Kitchens</span>
-            <p>Precision crafted, beautifully installed</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Testimonials ─── -->
-  <section id="testimonials" class="section-testimonials">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="eyebrow">Client Stories</span>
-        <h2 class="h2">What Our Clients <em>Say</em></h2>
-      </div>
-
-      <div class="swiper testimonials-swiper" id="testimonialsSwiper">
-        <div class="swiper-wrapper">
-
-          <div class="swiper-slide testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote class="testimonial-quote">
-              "Otter transformed our entire kitchen in ways I couldn't have imagined. The attention to detail,
-              the quality of materials, the finish — everything is exceptional. I get compliments every single week."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">N</div>
-              <div>
-                <strong>Nour Hafez</strong>
-                <span>Kitchen — New Cairo</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote class="testimonial-quote">
-              "We had our dressing room done by Otter and honestly it changed how I start my morning.
-              Salma was incredibly responsive throughout the whole process. They really listen."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">L</div>
-              <div>
-                <strong>Lina Mansour</strong>
-                <span>Dressing Room — Maadi</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote class="testimonial-quote">
-              "Professional from day one. The 3D renders were so accurate that when we walked in on
-              installation day, there were zero surprises — just pure joy. Outstanding work."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">K</div>
-              <div>
-                <strong>Karim El-Masry</strong>
-                <span>Open-Plan Kitchen — Rehab City</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote class="testimonial-quote">
-              "I've worked with many interior companies in Cairo and none come close to the quality
-              and service level that Otter consistently delivers. They are simply the best."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">R</div>
-              <div>
-                <strong>Rana Farouk</strong>
-                <span>Full Home — Katameya Heights</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote class="testimonial-quote">
-              "The island kitchen they designed for us is the centrepiece of our home now.
-              Every guest asks about it. Worth every penny — and then some."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">M</div>
-              <div>
-                <strong>Mohamed Tawfik</strong>
-                <span>Island Kitchen — Sheikh Zayed</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        <div class="swiper-pagination testimonials-pagination"></div>
+      <div class="reveal-up">
+        <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" class="btn btn-outline-dark">
+          Follow @otterkitchens.me <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -608,95 +431,97 @@
           <span class="eyebrow eyebrow-gold">Get in Touch</span>
           <h2 class="h2 h2-light">Begin Your <em>Project</em></h2>
           <p class="body-text body-text-light">
-            Tell us about your space and we'll arrange a complimentary consultation at our New Cairo showroom or at your home.
+            Tell us about your space and we'll arrange a complimentary consultation at our New Cairo office or at your home.
           </p>
 
-          <div class="contact-details">
-            <div class="contact-detail-item">
-              <div class="contact-detail-icon">
+          <ul class="contact-details">
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
               <div>
                 <strong>Office</strong>
                 <p>Arabella Plaza, New Cairo, Egypt</p>
               </div>
-            </div>
-            <div class="contact-detail-item">
-              <div class="contact-detail-icon">
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
               </div>
               <div>
                 <strong>Phone / WhatsApp</strong>
-                <p>+20 104 141 4146</p>
+                <p><a href="tel:+201041414146">+20 104 141 4146</a></p>
               </div>
-            </div>
-            <div class="contact-detail-item">
-              <div class="contact-detail-icon">
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div>
                 <strong>Email</strong>
-                <p><a href="mailto:info@otterkitchens.com" style="color:inherit">info@otterkitchens.com</a></p>
+                <p><a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a></p>
               </div>
-            </div>
-            <div class="contact-detail-item">
+            </li>
+            <li class="contact-detail-item">
               <div class="contact-social-links">
                 <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" class="contact-social-btn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-                  <span>@otterkitchens.me</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                  <span>Instagram: @otterkitchens.me</span>
                 </a>
                 <a href="https://www.facebook.com/otterkitchens.me" target="_blank" rel="noopener" class="contact-social-btn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                  <span>otterkitchens.me</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <span>Facebook: otterkitchens.me</span>
                 </a>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
 
         <div class="contact-form-wrap reveal-up">
-          <form class="contact-form" id="contactForm" novalidate>
+          <!-- action/method make the form work even if JavaScript fails; JS upgrades it to an in-page submit -->
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xrejwdja" method="POST" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required />
+                <label for="name">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="name-error" />
+                <p class="field-error" id="name-error" hidden>Please enter your name.</p>
               </div>
               <div class="form-group">
-                <label for="phone">Phone / WhatsApp *</label>
-                <input type="tel" id="phone" name="phone" placeholder="+20 1xx xxx xxxx" required />
+                <label for="phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+20 1xx xxx xxxx" autocomplete="tel" required aria-describedby="phone-error" />
+                <p class="field-error" id="phone-error" hidden>Please enter a phone or WhatsApp number.</p>
               </div>
             </div>
             <div class="form-group">
               <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" />
+              <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" aria-describedby="email-error" />
+              <p class="field-error" id="email-error" hidden>Please check this email address.</p>
             </div>
-            <div class="form-group">
-              <label>Type of Project * <span class="label-hint">(select all that apply)</span></label>
+            <fieldset class="form-group chips-fieldset" aria-describedby="project-error">
+              <legend>Type of Project <span aria-hidden="true">*</span> <span class="label-hint">(select all that apply)</span></legend>
               <div class="chips-group" id="projectChips">
-                <button type="button" class="chip" data-value="Kitchen">Kitchen</button>
-                <button type="button" class="chip" data-value="Dressing Room">Dressing Room</button>
-                <button type="button" class="chip" data-value="TV Unit">TV Unit</button>
-                <button type="button" class="chip" data-value="Walk-in Wardrobe">Walk-in Wardrobe</button>
-                <button type="button" class="chip" data-value="Home Library">Home Library</button>
-                <button type="button" class="chip" data-value="Full Home">Full Home</button>
-                <button type="button" class="chip" data-value="Other">Other</button>
+                <label class="chip"><input type="checkbox" name="project_type" value="Kitchen" /><span>Kitchen</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Dressing Room" /><span>Dressing Room</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="TV Unit" /><span>TV Unit</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Walk-in Wardrobe" /><span>Walk-in Wardrobe</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Home Library" /><span>Home Library</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Full Home" /><span>Full Home</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Other" /><span>Other</span></label>
               </div>
               <input type="hidden" name="project" id="projectHidden" />
-            </div>
+              <p class="field-error" id="project-error" hidden>Please choose at least one type of project.</p>
+            </fieldset>
             <div class="form-group">
               <label for="message">Tell us about your project</label>
               <textarea id="message" name="message" rows="4" placeholder="Describe your space, style preferences, timeline..."></textarea>
             </div>
             <button type="submit" class="btn btn-gold btn-full" id="submitBtn">
               <span class="btn-text">Send Message</span>
-              <span class="btn-spinner" hidden>
+              <span class="btn-spinner" hidden aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
               </span>
             </button>
-            <div class="form-success" id="formSuccess" hidden>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              <p>Thank you! We'll be in touch within 24 hours.</p>
-            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
           </form>
 
           <p class="form-note">
@@ -709,41 +534,43 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ─── Footer ─── -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#hero" class="nav-logo footer-logo">
-            <img src="assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" />
+          <a href="#hero" class="nav-logo footer-logo" aria-label="Otter Kitchens, back to top">
+            <img src="assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" width="108" height="52" loading="lazy" />
           </a>
           <p class="footer-tagline">Bespoke Mediterranean interiors,<br />designed &amp; produced in Egypt.</p>
           <div class="footer-social">
-            <a href="https://www.instagram.com/otterkitchens.me" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
             <a href="https://www.facebook.com/otterkitchens.me" target="_blank" rel="noopener" aria-label="Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
             <a href="https://wa.me/201041414146" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             </a>
           </div>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-heading">Explore</h4>
+          <h2 class="footer-heading">Explore</h2>
           <ul class="footer-links">
             <li><a href="#kitchens">Kitchens</a></li>
-            <li><a href="#collections">Dressing Rooms</a></li>
-            <li><a href="#collections">TV Units</a></li>
-            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#dressing-rooms">Dressing Rooms</a></li>
+            <li><a href="#tv-units">TV Units</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#about">About Us</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-heading">Contact</h4>
+          <h2 class="footer-heading">Contact</h2>
           <ul class="footer-links footer-contact-links">
             <li><a href="tel:+201041414146">+20 104 141 4146</a></li>
             <li><a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a></li>
@@ -753,24 +580,21 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> Otter Kitchens. All rights reserved.</p>
-        <p class="footer-credit">Arabella Plaza, New Cairo, Egypt</p>
+        <p>&copy; <span id="year">2026</span> Otter Kitchens. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- ─── WhatsApp Floating Button ─── -->
   <a href="https://wa.me/201041414146?text=Hi%20Otter%20Kitchens%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="whatsapp-tooltip">Chat with us</span>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-tooltip" aria-hidden="true">Chat with us</span>
   </a>
 
-  <!-- CDN Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <!-- Libraries: pinned versions with integrity checks. The page works without them. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
 
   <script src="js/main.js"></script>
 </body>
