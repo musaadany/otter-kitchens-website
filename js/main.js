@@ -199,6 +199,35 @@
 
 
   /* ─────────────────────────────────────────────────
+     COMPARE SLIDERS — drag (or use arrow keys) between two renders.
+     Works without GSAP; the range input does the work.
+  ───────────────────────────────────────────────── */
+  safe('compare', () => {
+    document.querySelectorAll('[data-compare]').forEach(box => {
+      const range = box.querySelector('.compare-range');
+      if (!range) return;
+      const first = (box.querySelector('.compare-label-a') || {}).textContent || 'first';
+      const set = (v) => {
+        box.style.setProperty('--pos', v + '%');
+        range.setAttribute('aria-valuetext', Math.round(v) + '% ' + first.toLowerCase());
+      };
+      range.addEventListener('input', () => set(range.value));
+      set(range.value);
+
+      // One gentle sweep the first time the sketch wipe comes into view.
+      if (motionOn && box.hasAttribute('data-intro')) {
+        const state = { v: 92 };
+        set(state.v);
+        gsap.to(state, {
+          v: 50, duration: 1.8, ease: 'power3.inOut',
+          scrollTrigger: { trigger: box, start: 'top 70%', once: true },
+          onUpdate: () => { range.value = state.v; set(state.v); }
+        });
+      }
+    });
+  });
+
+  /* ─────────────────────────────────────────────────
      SCROLL ANIMATIONS — started after the preloader
   ───────────────────────────────────────────────── */
   function startPage() {

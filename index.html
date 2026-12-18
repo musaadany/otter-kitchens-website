@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/renders/hero-day-1200.webp 1200w, assets/renders/hero-day-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -147,15 +147,20 @@
   <!-- ─── Hero ─── -->
   <section id="hero" aria-label="Introduction">
     <div class="hero-bg" id="heroBg">
-      <img
-        src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80"
-        srcset="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=960&q=75 960w,
-                https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1920&q=80 1920w"
-        sizes="100vw"
-        alt="A two-tone Shaker kitchen with brass handles and open shelving"
-        class="hero-img"
-        fetchpriority="high"
-      />
+      <picture>
+        <source type="image/webp"
+          srcset="assets/renders/hero-day-1200.webp 1200w, assets/renders/hero-day-2400.webp 2400w"
+          sizes="100vw" />
+        <img
+          src="assets/renders/hero-day-2400.jpg"
+          srcset="assets/renders/hero-day-1200.jpg 1200w, assets/renders/hero-day-2400.jpg 2400w"
+          sizes="100vw"
+          alt="3D visualisation of an Otter cream Shaker kitchen with brass handles, a marble island and sunlight from a sea-view window"
+          class="hero-img"
+          width="2400" height="1350"
+          fetchpriority="high"
+        />
+      </picture>
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content" id="heroContent">
@@ -235,6 +240,66 @@
       <p class="bloom-line bloom-line-1">From the first sketch</p>
       <p class="bloom-line bloom-line-2"><em>to the last handle.</em></p>
       <p class="bloom-sub">Every Otter piece is drawn, built and fitted by the same team.</p>
+    </div>
+  </section>
+
+  <!-- ─── Visualise: 3D before we build ─── -->
+  <section id="visualise" class="section-visualise" aria-labelledby="visualise-title">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="eyebrow">Design in 3D</span>
+        <h2 class="h2" id="visualise-title">See it before<br /><em>we build it.</em></h2>
+        <p class="section-sub">Every Otter kitchen is modelled in 3D first, so you can approve every door, handle and stone before a single panel is cut. Drag across the image to go from our drawing to the finished design.</p>
+      </div>
+
+      <figure class="compare-figure reveal-up">
+        <div class="compare" data-compare data-intro style="--pos: 50%">
+          <picture>
+              <source type="image/webp" srcset="assets/renders/hero-day-1200.webp 1200w, assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-day-1200.jpg" srcset="assets/renders/hero-day-1200.jpg 1200w, assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="3D render of the finished cream Shaker kitchen" loading="lazy" width="2400" height="1350" />
+            </picture>
+          <div class="compare-top">
+            <picture>
+              <source type="image/webp" srcset="assets/renders/hero-sketch-1200.webp 1200w, assets/renders/hero-sketch-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-sketch-1200.jpg" srcset="assets/renders/hero-sketch-1200.jpg 1200w, assets/renders/hero-sketch-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The same kitchen as a white design model with drawn lines" loading="lazy" width="2400" height="1350" />
+            </picture>
+          </div>
+          <span class="compare-label compare-label-a" aria-hidden="true">Design</span>
+          <span class="compare-label compare-label-b" aria-hidden="true">Finished</span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" step="1"
+                 aria-label="Compare the design drawing with the finished kitchen" aria-valuetext="50% drawing" />
+        </div>
+        <figcaption class="compare-caption">3D visualisation · Cream Shaker kitchen with brushed brass and warm marble</figcaption>
+      </figure>
+
+      <div class="visualise-light">
+        <div class="visualise-light-text reveal-up">
+          <span class="eyebrow">Light by design</span>
+          <h3 class="h3">Morning sun.<br /><em>Evening glow.</em></h3>
+          <p class="body-text">We plan the lighting with the joinery — LED strips under shelves and mantles, and pendants over the island — so the kitchen feels as good at night as it does in daylight.</p>
+        </div>
+        <figure class="compare-figure reveal-up">
+          <div class="compare compare-light" data-compare style="--pos: 50%">
+            <picture>
+              <source type="image/webp" srcset="assets/renders/hero-evening-1200.webp 1200w, assets/renders/hero-evening-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-evening-1200.jpg" srcset="assets/renders/hero-evening-1200.jpg 1200w, assets/renders/hero-evening-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The kitchen in the evening with warm shelf lighting and pendants on" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <div class="compare-top">
+              <picture>
+              <source type="image/webp" srcset="assets/renders/hero-day-1200.webp 1200w, assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-day-1200.jpg" srcset="assets/renders/hero-day-1200.jpg 1200w, assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The kitchen in daylight" loading="lazy" width="2400" height="1350" />
+            </picture>
+            </div>
+            <span class="compare-label compare-label-a" aria-hidden="true">Day</span>
+            <span class="compare-label compare-label-b" aria-hidden="true">Evening</span>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1"
+                   aria-label="Compare the kitchen in daylight and in the evening" aria-valuetext="50% daylight" />
+          </div>
+          <figcaption class="compare-caption">3D visualisation · Same kitchen, day and evening</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

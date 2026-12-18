@@ -293,10 +293,11 @@ section { position: relative; }
   background: var(--navy);
 }
 .hero-bg { position: absolute; inset: 0; will-change: transform; }
+.hero-bg picture { display: block; height: 100%; }
 .hero-img { width: 100%; height: 118%; object-fit: cover; object-position: center 40%; }
 .hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(39, 43, 53,0.88) 0%, rgba(39, 43, 53,0.62) 50%, rgba(39, 43, 53,0.45) 100%);
+  background: linear-gradient(100deg, rgba(39, 43, 53,0.86) 0%, rgba(39, 43, 53,0.62) 38%, rgba(39, 43, 53,0.22) 70%, rgba(39, 43, 53,0.12) 100%);
 }
 .hero-content {
   position: relative; z-index: 2;
@@ -555,6 +556,74 @@ html:not(.motion) .bloom-glow { display: none; }
 }
 .process-step-desc { font-size: 0.95rem; line-height: 1.8; color: var(--on-navy-muted); max-width: 440px; }
 
+
+/* ══════════════════════════════════════════
+   VISUALISE — 3D renders with draggable comparisons
+══════════════════════════════════════════ */
+.section-visualise { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--white); }
+.h3 {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.1; color: var(--charcoal); margin-bottom: 1.25rem;
+}
+.h3 em { font-style: italic; color: var(--gold-text); }
+
+.compare-figure { margin: 0; }
+.compare {
+  --pos: 50%;
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--cream-mid);
+  user-select: none; -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.compare picture { display: block; position: absolute; inset: 0; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos);
+  width: 2px; margin-left: -1px; background: var(--gold);
+  pointer-events: none;
+}
+.compare-handle::after {
+  content: '\2039\00a0\203A';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--navy);
+  font-size: 1.35rem; line-height: 1; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.compare-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none;
+}
+.compare:has(.compare-range:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
+.compare-label {
+  position: absolute; top: 1rem;
+  padding: 0.4rem 0.8rem; border-radius: 100px;
+  background: rgba(39, 43, 53, 0.72); color: var(--white);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  pointer-events: none;
+}
+.compare-label-a { left: 1rem; }
+.compare-label-b { right: 1rem; }
+.compare-caption { margin-top: 0.9rem; font-size: 0.85rem; color: var(--gray); }
+
+.visualise-light {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(2.5rem, 5vw, 5rem); align-items: center;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+@media (max-width: 1024px) {
+  .visualise-light { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .compare { aspect-ratio: 4 / 3; }
+  .compare img { object-position: 58% 50%; }
+  .hero-overlay { background: linear-gradient(180deg, rgba(39, 43, 53,0.55) 0%, rgba(39, 43, 53,0.78) 45%, rgba(39, 43, 53,0.82) 100%); }
+}
 
 /* ══════════════════════════════════════════
    PORTFOLIO (Instagram band until renders exist)
