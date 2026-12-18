@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Otter Kitchens — Bespoke Mediterranean Interiors, Egypt</title>
-  <meta name="description" content="Otter Kitchens designs, produces and installs bespoke kitchens, dressing rooms and interiors in Egypt, from our studio in New Cairo." />
+  <title>Bespoke Kitchens in New Cairo, Egypt | Otter Kitchens</title>
+  <meta name="description" content="Bespoke kitchens, dressing rooms and TV units, designed in 3D, produced in our own facility and installed by our team. Studio at Arabella Plaza, New Cairo." />
   <meta name="theme-color" content="#272B35" />
   <link rel="canonical" href="https://www.otterkitchens.com/" />
 
   <!-- Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Otter Kitchens" />
-  <meta property="og:title" content="Otter Kitchens — Bespoke Mediterranean Interiors" />
-  <meta property="og:description" content="Bespoke kitchens and interiors, designed, produced and installed in New Cairo, Egypt." />
+  <meta property="og:title" content="Otter Kitchens — Bespoke Kitchens in New Cairo, Egypt" />
+  <meta property="og:description" content="Bespoke kitchens, dressing rooms and TV units, designed in 3D and built in-house in New Cairo, Egypt." />
   <meta property="og:url" content="https://www.otterkitchens.com/" />
-  <meta property="og:image" content="https://www.otterkitchens.com/assets/og-image.jpg" />
+  <meta property="og:image" content="https://www.otterkitchens.com/assets/og-share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Otter Kitchens logo" />
+  <meta property="og:image:alt" content="Otter Kitchens logo beside a 3D visualisation of a cream Shaker kitchen" />
+  <meta property="og:locale" content="en_EG" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Otter Kitchens — Bespoke Mediterranean Interiors" />
-  <meta name="twitter:description" content="Bespoke kitchens and interiors, designed, produced and installed in New Cairo, Egypt." />
-  <meta name="twitter:image" content="https://www.otterkitchens.com/assets/og-image.jpg" />
+  <meta name="twitter:title" content="Otter Kitchens — Bespoke Kitchens in New Cairo, Egypt" />
+  <meta name="twitter:description" content="Bespoke kitchens, dressing rooms and TV units, designed in 3D and built in-house in New Cairo, Egypt." />
+  <meta name="twitter:image" content="https://www.otterkitchens.com/assets/og-share.jpg" />
 
   <!-- Icons -->
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -47,25 +48,62 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Otter Kitchens",
-    "url": "https://www.otterkitchens.com/",
-    "logo": "https://www.otterkitchens.com/assets/og-image.jpg",
-    "image": "https://www.otterkitchens.com/assets/og-image.jpg",
-    "description": "Bespoke kitchens, dressing rooms and interiors, designed, produced and installed in New Cairo, Egypt.",
-    "telephone": "+201041414146",
-    "email": "info@otterkitchens.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Arabella Plaza",
-      "addressLocality": "New Cairo",
-      "addressRegion": "Cairo Governorate",
-      "addressCountry": "EG"
-    },
-    "areaServed": "Egypt",
-    "sameAs": [
-      "https://www.instagram.com/otterkitchens.me/",
-      "https://www.facebook.com/otterkitchens.me"
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.otterkitchens.com/#business",
+        "name": "Otter Kitchens",
+        "url": "https://www.otterkitchens.com/",
+        "logo": "https://www.otterkitchens.com/assets/og-image.jpg",
+        "image": [
+          "https://www.otterkitchens.com/assets/og-share.jpg",
+          "https://www.otterkitchens.com/assets/renders/hero-day-2400.jpg"
+        ],
+        "description": "Bespoke kitchens, dressing rooms and TV units, designed in 3D, produced in our own facility and installed by our own team in New Cairo, Egypt.",
+        "telephone": "+201041414146",
+        "email": "info@otterkitchens.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Arabella Plaza",
+          "addressLocality": "New Cairo",
+          "addressRegion": "Cairo Governorate",
+          "addressCountry": "EG"
+        },
+        "areaServed": { "@type": "Country", "name": "Egypt" },
+        "founder": [
+          { "@type": "Person", "name": "Salma Elsaadany" },
+          { "@type": "Person", "name": "Marcelle Saweris" }
+        ],
+        "knowsAbout": ["Bespoke kitchens", "Shaker kitchens", "Dressing rooms", "Walk-in wardrobes", "TV units", "Interior joinery"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Bespoke joinery",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bespoke kitchen design and installation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dressing rooms and wardrobes" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "TV units" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "3D kitchen design visualisation" } }
+          ]
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+201041414146",
+          "contactType": "sales",
+          "areaServed": "EG"
+        },
+        "sameAs": [
+          "https://www.instagram.com/otterkitchens.me/",
+          "https://www.facebook.com/otterkitchens.me"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.otterkitchens.com/#website",
+        "name": "Otter Kitchens",
+        "url": "https://www.otterkitchens.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.otterkitchens.com/#business" }
+      }
     ]
   }
   </script>
@@ -164,11 +202,13 @@
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content" id="heroContent">
-      <span class="hero-eyebrow hero-reveal">New Cairo, Egypt</span>
-      <h1 class="hero-title hero-reveal">
-        Where Mediterranean<br />
-        <em>Craft</em> Meets<br />
-        Everyday Living
+      <h1 class="hero-heading">
+        <span class="hero-eyebrow hero-reveal">Bespoke Kitchens · New Cairo, Egypt</span>
+        <span class="hero-title hero-reveal">
+          Where Mediterranean<br />
+          <em>Craft</em> Meets<br />
+          Everyday Living
+        </span>
       </h1>
       <p class="hero-sub hero-reveal">Bespoke kitchens &amp; interiors — designed, produced and installed in Egypt.</p>
       <div class="hero-actions hero-reveal">
@@ -298,6 +338,39 @@
                    aria-label="Compare the kitchen in daylight and in the evening" aria-valuetext="50% daylight" />
           </div>
           <figcaption class="compare-caption">3D visualisation · Same kitchen, day and evening</figcaption>
+        </figure>
+      </div>
+      <div class="visualise-finish">
+        <div class="visualise-finish-text reveal-up">
+          <span class="eyebrow">Your finish</span>
+          <h3 class="h3">One design.<br /><em>Your finish.</em></h3>
+          <p class="body-text">The same Shaker kitchen in three finishes: soft cream paint, natural walnut and deep charcoal lacquer. Before you decide, we render your own kitchen in each finish you're considering.</p>
+          <fieldset class="finish-picker">
+            <legend class="sr-only">Choose a cabinet finish</legend>
+            <input type="radio" name="finish" id="finish-cream" value="cream" checked />
+            <label for="finish-cream"><span class="finish-swatch finish-swatch-cream" aria-hidden="true"></span>Cream</label>
+            <input type="radio" name="finish" id="finish-walnut" value="walnut" />
+            <label for="finish-walnut"><span class="finish-swatch finish-swatch-walnut" aria-hidden="true"></span>Walnut</label>
+            <input type="radio" name="finish" id="finish-charcoal" value="charcoal" />
+            <label for="finish-charcoal"><span class="finish-swatch finish-swatch-charcoal" aria-hidden="true"></span>Charcoal</label>
+          </fieldset>
+        </div>
+        <figure class="compare-figure reveal-up">
+          <div class="finish-stage">
+            <picture class="finish-img finish-cream">
+              <source type="image/webp" srcset="assets/renders/hero-day-1200.webp 1200w, assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-day-1200.jpg" srcset="assets/renders/hero-day-1200.jpg 1200w, assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The Shaker kitchen with cream painted cabinets and brass handles" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <picture class="finish-img finish-walnut">
+              <source type="image/webp" srcset="assets/renders/hero-walnut-1200.webp 1200w, assets/renders/hero-walnut-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-walnut-1200.jpg" srcset="assets/renders/hero-walnut-1200.jpg 1200w, assets/renders/hero-walnut-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The same kitchen with walnut cabinets and brass handles" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <picture class="finish-img finish-charcoal">
+              <source type="image/webp" srcset="assets/renders/hero-charcoal-1200.webp 1200w, assets/renders/hero-charcoal-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="assets/renders/hero-charcoal-1200.jpg" srcset="assets/renders/hero-charcoal-1200.jpg 1200w, assets/renders/hero-charcoal-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="The same kitchen with charcoal lacquered cabinets and brass handles" loading="lazy" width="2400" height="1350" />
+            </picture>
+          </div>
+          <figcaption class="compare-caption">3D visualisation · Cream, walnut and charcoal finishes</figcaption>
         </figure>
       </div>
     </div>
