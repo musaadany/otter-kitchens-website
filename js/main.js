@@ -273,7 +273,7 @@
           scrollTrigger: { trigger: '.section-bloom', start: 'top top', end: '+=140%', scrub: 0.8, pin: true }
         });
         tl.fromTo('.bloom-glow', { scale: 0 }, { scale: 3.2, ease: 'power1.in', duration: 1 }, 0)
-          .fromTo('.section-bloom', { '--bloom-text': '#F5F0E8', '--bloom-em': '#C9A64B' }, { '--bloom-text': '#1E2435', '--bloom-em': '#7F6322', duration: 0.5 }, 0.45)
+          .fromTo('.section-bloom', { '--bloom-text': '#F5F0E8', '--bloom-em': '#C9A64B' }, { '--bloom-text': '#272B35', '--bloom-em': '#7F6322', duration: 0.5 }, 0.45)
           .fromTo('.bloom-line-1', { xPercent: -6, opacity: 0.3 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0)
           .fromTo('.bloom-line-2', { xPercent: 10, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.25)
           .fromTo('.bloom-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
@@ -285,7 +285,7 @@
           scrollTrigger: { trigger: '.section-bloom', start: 'top 80%', end: 'bottom 30%', scrub: 0.6 }
         });
         gsap.fromTo('.section-bloom', { '--bloom-text': '#F5F0E8', '--bloom-em': '#C9A64B' }, {
-          '--bloom-text': '#1E2435', '--bloom-em': '#7F6322', ease: 'none',
+          '--bloom-text': '#272B35', '--bloom-em': '#7F6322', ease: 'none',
           scrollTrigger: { trigger: '.section-bloom', start: 'top 40%', end: 'top 10%', scrub: true }
         });
       });
