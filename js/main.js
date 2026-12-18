@@ -13,6 +13,29 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const motionOn = hasGSAP && !reduceMotion;
+  const rtl = html.dir === 'rtl';
+
+  // Strings the script writes into the page, per language (<html lang>).
+  const STRINGS = {
+    en: {
+      openMenu: 'Open menu', closeMenu: 'Close menu',
+      fixOne: 'Please fix the highlighted field.', fixMany: 'Please fix the highlighted fields.',
+      sending: 'Sending…',
+      thanks: "Thank you! We'll be in touch within 24 hours.",
+      failed: 'Something went wrong. Please message us on WhatsApp or email info@otterkitchens.com.',
+      network: 'Network error — please check your connection and try again, or message us on WhatsApp.'
+    },
+    ar: {
+      openMenu: 'افتح القائمة', closeMenu: 'أغلق القائمة',
+      fixOne: 'من فضلك صحّح الحقل المحدَّد.', fixMany: 'من فضلك صحّح الحقول المحدَّدة.',
+      sending: 'جارٍ الإرسال…',
+      thanks: 'شكراً لك! سنتواصل معك خلال 24 ساعة.',
+      failed: 'حدث خطأ ما. من فضلك راسلنا على واتساب أو على info@otterkitchens.com.',
+      network: 'تعذّر الاتصال — تحقّق من الإنترنت وحاول مرة أخرى، أو راسلنا على واتساب.'
+    }
+  };
+  const lang = (html.lang || 'en').slice(0, 2).toLowerCase();
+  const T = STRINGS[lang] || STRINGS.en;
 
   // Run a block; log and carry on if it throws.
   function safe(name, fn) {
@@ -137,7 +160,7 @@
     drawerOverlay.classList.add('open');
     hamburger.classList.add('open');
     hamburger.setAttribute('aria-expanded', 'true');
-    hamburger.setAttribute('aria-label', 'Close menu');
+    hamburger.setAttribute('aria-label', T.closeMenu);
     document.body.classList.add('drawer-open');
     lenis && lenis.stop();
     drawerClose.focus();
@@ -149,7 +172,7 @@
     drawerOverlay.classList.remove('open');
     hamburger.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.setAttribute('aria-label', 'Open menu');
+    hamburger.setAttribute('aria-label', T.openMenu);
     document.body.classList.remove('drawer-open');
     lenis && lenis.start();
     if (returnFocus) hamburger.focus();
@@ -296,6 +319,7 @@
 
     // Light bloom: navy section, a warm glow rises and floods it cream; the lines settle in.
     safe('bloom', () => {
+      const dir = rtl ? -1 : 1; // lines slide in from the mirrored side on the Arabic page
       const mm = gsap.matchMedia();
       mm.add('(min-width: 769px)', () => {
         const tl = gsap.timeline({
@@ -303,8 +327,8 @@
         });
         tl.fromTo('.bloom-glow', { scale: 0 }, { scale: 3.2, ease: 'power1.in', duration: 1 }, 0)
           .fromTo('.section-bloom', { '--bloom-text': '#F5F0E8', '--bloom-em': '#C9A64B' }, { '--bloom-text': '#272B35', '--bloom-em': '#7F6322', duration: 0.5 }, 0.45)
-          .fromTo('.bloom-line-1', { xPercent: -6, opacity: 0.3 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0)
-          .fromTo('.bloom-line-2', { xPercent: 10, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.25)
+          .fromTo('.bloom-line-1', { xPercent: -6 * dir, opacity: 0.3 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0)
+          .fromTo('.bloom-line-2', { xPercent: 10 * dir, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.25)
           .fromTo('.bloom-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
       });
       mm.add('(max-width: 768px)', () => {
@@ -370,13 +394,13 @@
 
       if (problems.length) {
         status.className = 'form-status is-error';
-        status.textContent = 'Please fix the highlighted field' + (problems.length > 1 ? 's' : '') + '.';
+        status.textContent = problems.length > 1 ? T.fixMany : T.fixOne;
         problems[0].focus();
         return;
       }
 
       btnText.hidden = true; btnSpinner.hidden = false; submitBtn.disabled = true;
-      status.className = 'form-status'; status.textContent = 'Sending…';
+      status.className = 'form-status'; status.textContent = T.sending;
 
       try {
         const res = await fetch(form.action, {
@@ -385,16 +409,17 @@
         if (res.ok) {
           form.reset(); syncProject();
           status.className = 'form-status is-success';
-          status.textContent = "Thank you! We'll be in touch within 24 hours.";
+          status.textContent = T.thanks;
         } else {
           const data = await res.json().catch(() => ({}));
           status.className = 'form-status is-error';
-          status.textContent = (data && data.errors && data.errors.map(x => x.message).join(', '))
-            || 'Something went wrong. Please message us on WhatsApp or email info@otterkitchens.com.';
+          // Formspree's own messages are English, so only show them on the English page.
+          status.textContent = (lang === 'en' && data && data.errors && data.errors.map(x => x.message).join(', '))
+            || T.failed;
         }
       } catch (err) {
         status.className = 'form-status is-error';
-        status.textContent = 'Network error — please check your connection and try again, or message us on WhatsApp.';
+        status.textContent = T.network;
       } finally {
         btnText.hidden = false; btnSpinner.hidden = true; submitBtn.disabled = false;
       }

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<!--
+  Arabic version of the Otter Kitchens page.
+  DRAFT TRANSLATION — to be proofread by Otter Kitchens before it goes live.
+  Mirrors /index.html section by section; keep the two in step when either changes.
+-->
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطابخ تفصيل في التجمع الخامس والقاهرة الجديدة | Otter Kitchens</title>
+  <meta name="description" content="مطابخ تفصيل ودريسنج روم ووحدات تلفزيون حسب الطلب، نصمّمها ثلاثية الأبعاد ونصنعها في مصنعنا ويركّبها فريقنا. الاستوديو في أرابيلا بلازا، التجمع الخامس، القاهرة الجديدة." />
+  <meta name="theme-color" content="#272B35" />
+  <link rel="canonical" href="https://www.otterkitchens.com/ar/" />
+  <link rel="alternate" hreflang="en" href="https://www.otterkitchens.com/" />
+  <link rel="alternate" hreflang="ar" href="https://www.otterkitchens.com/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.otterkitchens.com/" />
+
+  <!-- Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Otter Kitchens" />
+  <meta property="og:title" content="Otter Kitchens — مطابخ تفصيل في القاهرة الجديدة" />
+  <meta property="og:description" content="مطابخ ودريسنج روم ووحدات تلفزيون حسب الطلب، نصمّمها ثلاثية الأبعاد ونصنعها بأنفسنا في القاهرة الجديدة." />
+  <meta property="og:url" content="https://www.otterkitchens.com/ar/" />
+  <meta property="og:image" content="https://www.otterkitchens.com/assets/og-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="شعار Otter Kitchens بجانب تصوّر ثلاثي الأبعاد لمطبخ شيكر بلون كريمي" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:locale:alternate" content="en_EG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Otter Kitchens — مطابخ تفصيل في القاهرة الجديدة" />
+  <meta name="twitter:description" content="مطابخ ودريسنج روم ووحدات تلفزيون حسب الطلب، نصمّمها ثلاثية الأبعاد ونصنعها بأنفسنا في القاهرة الجديدة." />
+  <meta name="twitter:image" content="https://www.otterkitchens.com/assets/og-share.jpg" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <!-- Runs before paint: flags JS, decides on motion and the preloader, and sets failsafes -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.remove('no-js'); h.classList.add('js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) h.classList.add('motion');
+      try { if (reduce || sessionStorage.getItem('otter-visited')) h.classList.add('pl-skip'); } catch (e) {}
+      // Failsafe: if the scripts have not started the page within 3.5s, show everything.
+      setTimeout(function () {
+        if (!h.classList.contains('motion-ready')) { h.classList.remove('motion'); h.classList.add('pl-done'); }
+      }, 3500);
+    })();
+  </script>
+
+  <!-- Local business details for search engines (Arabic) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.otterkitchens.com/#business",
+        "name": "Otter Kitchens",
+        "alternateName": "أوتر كيتشنز",
+        "url": "https://www.otterkitchens.com/ar/",
+        "logo": "https://www.otterkitchens.com/assets/og-image.jpg",
+        "image": [
+          "https://www.otterkitchens.com/assets/og-share.jpg",
+          "https://www.otterkitchens.com/assets/renders/hero-day-2400.jpg"
+        ],
+        "description": "مطابخ تفصيل ودريسنج روم ووحدات تلفزيون حسب الطلب، نصمّمها ثلاثية الأبعاد ونصنعها في مصنعنا ويركّبها فريقنا في القاهرة الجديدة، مصر.",
+        "telephone": "+201041414146",
+        "email": "info@otterkitchens.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "أرابيلا بلازا، التجمع الخامس",
+          "addressLocality": "القاهرة الجديدة",
+          "addressRegion": "محافظة القاهرة",
+          "addressCountry": "EG"
+        },
+        "areaServed": { "@type": "Country", "name": "مصر" },
+        "knowsAbout": ["مطابخ تفصيل", "مطابخ شيكر", "دريسنج روم", "دواليب ملابس", "وحدات تلفزيون", "أعمال نجارة داخلية"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+201041414146",
+          "contactType": "sales",
+          "areaServed": "EG",
+          "availableLanguage": ["ar", "en"]
+        },
+        "sameAs": [
+          "https://www.instagram.com/otterkitchens.me/",
+          "https://www.facebook.com/otterkitchens.me"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.otterkitchens.com/ar/#webpage",
+        "url": "https://www.otterkitchens.com/ar/",
+        "name": "مطابخ تفصيل في التجمع الخامس والقاهرة الجديدة | Otter Kitchens",
+        "inLanguage": "ar",
+        "isPartOf": { "@id": "https://www.otterkitchens.com/#website" },
+        "about": { "@id": "https://www.otterkitchens.com/#business" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts: Latin brand fonts plus Arabic partners (loaded on this page only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=El+Messiri:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/renders/hero-day-1200.webp 1200w, /assets/renders/hero-day-2400.webp 2400w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+  <!-- ─── Custom Cursor (only shown when JS enables it) ─── -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ─── Preloader (first visit only) ─── -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <img src="/assets/logo.svg" alt="" class="pl-logo-img" width="260" height="125" />
+      </div>
+      <div class="preloader-progress">
+        <span class="preloader-line"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Navigation ─── -->
+  <nav id="navbar" aria-label="القائمة الرئيسية">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Otter Kitchens، العودة إلى أعلى الصفحة">
+        <img src="/assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" width="100" height="48" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#kitchens" class="nav-link">المطابخ</a></li>
+        <li><a href="#collections" class="nav-link">المجموعات</a></li>
+        <li><a href="#about" class="nav-link">من نحن</a></li>
+        <li><a href="#portfolio" class="nav-link">أعمالنا</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">احجز استشارة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-lang" lang="en" hreflang="en">English</a>
+        <a href="https://wa.me/201041414146" target="_blank" rel="noopener" class="nav-whatsapp" aria-label="تحدّث معنا على واتساب">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="افتح القائمة" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="القائمة" inert>
+    <button class="drawer-close" id="drawerClose" aria-label="أغلق القائمة">&#x2715;</button>
+    <ul class="drawer-links">
+      <li><a href="#kitchens">المطابخ</a></li>
+      <li><a href="#collections">المجموعات</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#portfolio">أعمالنا</a></li>
+      <li><a href="#contact">احجز استشارة</a></li>
+    </ul>
+    <div class="drawer-contact">
+      <a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a>
+      <a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a>
+      <p>أرابيلا بلازا، القاهرة الجديدة</p>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <main id="main">
+
+  <!-- ─── Hero ─── -->
+  <section id="hero" aria-label="مقدمة">
+    <div class="hero-bg" id="heroBg">
+      <picture>
+        <source type="image/webp"
+          srcset="/assets/renders/hero-day-1200.webp 1200w, /assets/renders/hero-day-2400.webp 2400w"
+          sizes="100vw" />
+        <img
+          src="/assets/renders/hero-day-2400.jpg"
+          srcset="/assets/renders/hero-day-1200.jpg 1200w, /assets/renders/hero-day-2400.jpg 2400w"
+          sizes="100vw"
+          alt="تصوّر ثلاثي الأبعاد لمطبخ شيكر كريمي من Otter بمقابض نحاسية وجزيرة رخامية وضوء الشمس من نافذة تطل على البحر"
+          class="hero-img"
+          width="2400" height="1350"
+          fetchpriority="high"
+        />
+      </picture>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content" id="heroContent">
+      <h1 class="hero-heading">
+        <span class="hero-eyebrow hero-reveal">مطابخ تفصيل · القاهرة الجديدة، مصر</span>
+        <span class="hero-title hero-reveal">
+          حِرفة المتوسط<br />
+          <em>في تفاصيل</em><br />
+          حياتك اليومية
+        </span>
+      </h1>
+      <p class="hero-sub hero-reveal">مطابخ وتصميمات داخلية حسب الطلب — نصمّمها ونصنعها ونركّبها في مصر.</p>
+      <div class="hero-actions hero-reveal">
+        <a href="#kitchens" class="btn btn-outline">اكتشف المطابخ</a>
+        <a href="#contact" class="btn btn-gold">احجز استشارة</a>
+      </div>
+    </div>
+    <a href="#about" class="hero-scroll" aria-label="انتقل إلى قصتنا">
+      <span class="scroll-label">مرّر</span>
+      <span class="scroll-dot"></span>
+    </a>
+  </section>
+
+  <!-- ─── About ─── -->
+  <section id="about" class="section-about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="eyebrow reveal-up">قصتنا</span>
+          <h2 class="h2 reveal-up">كل تفصيلة<br /><em>مقصودة.</em><br />وكل قطعة تدوم.</h2>
+          <p class="body-text lit-text">
+            وُلدت Otter Kitchens (أوتر كيتشنز) من قناعة بأن بيتك يستحق أكثر من كتالوج جاهز.
+            كل مطبخ، وكل دريسنج روم، وكل تفصيلة مستوحاة من دفء الحِرفة المتوسطية —
+            ومصقولة لتناسب البيت المصري المعاصر.
+          </p>
+          <p class="body-text lit-text">
+            أسّستها سلمى السعدني ومارسيل ساويرس في أرابيلا بلازا بالقاهرة الجديدة،
+            ونتولّى التصميم والتصنيع والتركيب بأنفسنا بالكامل — حتى لا نترك الجودة للصدفة.
+          </p>
+          <a href="#contact" class="btn btn-outline-dark reveal-up">ابدأ مشروعك</a>
+        </div>
+        <div class="about-image reveal-right">
+          <div class="img-frame">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80"
+              alt="طهي على سطح حجري أبيض في مطبخ مشرق يغمره الضوء"
+              loading="lazy" width="900" height="1100"
+            />
+          </div>
+          <div class="about-image-accent" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- What we do, end to end -->
+      <ul class="pillars-row">
+        <li class="pillar reveal-up">
+          <span class="pillar-num">01</span>
+          <span class="pillar-title">نصمّم</span>
+          <span class="pillar-label">في الاستوديو بالقاهرة الجديدة</span>
+        </li>
+        <li class="pillar reveal-up">
+          <span class="pillar-num">02</span>
+          <span class="pillar-title">نصنع</span>
+          <span class="pillar-label">في مصنعنا الخاص</span>
+        </li>
+        <li class="pillar reveal-up">
+          <span class="pillar-num">03</span>
+          <span class="pillar-title">نركّب</span>
+          <span class="pillar-label">بفريقنا الخاص</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── Light bloom: navy → cream ─── -->
+  <section class="section-bloom" id="craft" aria-label="أسلوبنا">
+    <div class="bloom-glow" aria-hidden="true"></div>
+    <div class="bloom-inner">
+      <p class="bloom-line bloom-line-1">من أول رسمة</p>
+      <p class="bloom-line bloom-line-2"><em>حتى آخر مقبض.</em></p>
+      <p class="bloom-sub">كل قطعة من Otter يرسمها ويصنعها ويركّبها الفريق نفسه.</p>
+    </div>
+  </section>
+
+  <!-- ─── Visualise: 3D before we build ─── -->
+  <section id="visualise" class="section-visualise" aria-labelledby="visualise-title">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="eyebrow">التصميم ثلاثي الأبعاد</span>
+        <h2 class="h2" id="visualise-title">شاهد مطبخك<br /><em>قبل أن نصنعه.</em></h2>
+        <p class="section-sub">نصمّم كل مطبخ من Otter ثلاثي الأبعاد أولاً، لتوافق على كل باب ومقبض وسطح حجري قبل قصّ أول لوح. اسحب على الصورة لتنتقل من رسمتنا إلى التصميم النهائي.</p>
+      </div>
+
+      <figure class="compare-figure reveal-up">
+        <div class="compare" data-compare data-intro style="--pos: 50%">
+          <picture>
+              <source type="image/webp" srcset="/assets/renders/hero-day-1200.webp 1200w, /assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-day-1200.jpg" srcset="/assets/renders/hero-day-1200.jpg 1200w, /assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="تصوّر ثلاثي الأبعاد لمطبخ الشيكر الكريمي في شكله النهائي" loading="lazy" width="2400" height="1350" />
+            </picture>
+          <div class="compare-top">
+            <picture>
+              <source type="image/webp" srcset="/assets/renders/hero-sketch-1200.webp 1200w, /assets/renders/hero-sketch-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-sketch-1200.jpg" srcset="/assets/renders/hero-sketch-1200.jpg 1200w, /assets/renders/hero-sketch-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="المطبخ نفسه كنموذج تصميم أبيض بخطوط مرسومة" loading="lazy" width="2400" height="1350" />
+            </picture>
+          </div>
+          <span class="compare-label compare-label-a" aria-hidden="true">التصميم</span>
+          <span class="compare-label compare-label-b" aria-hidden="true">النهائي</span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" step="1"
+                 aria-label="قارن بين رسمة التصميم والمطبخ النهائي" aria-valuetext="50% التصميم" />
+        </div>
+        <figcaption class="compare-caption">تصوّر ثلاثي الأبعاد · مطبخ شيكر كريمي بنحاس مطفي ورخام دافئ</figcaption>
+      </figure>
+
+      <div class="visualise-light">
+        <div class="visualise-light-text reveal-up">
+          <span class="eyebrow">الإضاءة جزء من التصميم</span>
+          <h3 class="h3">شمس الصباح.<br /><em>ودفء المساء.</em></h3>
+          <p class="body-text">نخطّط الإضاءة مع النجارة نفسها — شرائط LED أسفل الأرفف وعلى الرفوف العلوية، وإضاءة معلّقة فوق الجزيرة — ليبدو المطبخ في المساء جميلاً كما هو في ضوء النهار.</p>
+        </div>
+        <figure class="compare-figure reveal-up">
+          <div class="compare compare-light" data-compare style="--pos: 50%">
+            <picture>
+              <source type="image/webp" srcset="/assets/renders/hero-evening-1200.webp 1200w, /assets/renders/hero-evening-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-evening-1200.jpg" srcset="/assets/renders/hero-evening-1200.jpg 1200w, /assets/renders/hero-evening-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="المطبخ في المساء بإضاءة دافئة أسفل الأرفف وإضاءة معلّقة مضاءة" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <div class="compare-top">
+              <picture>
+              <source type="image/webp" srcset="/assets/renders/hero-day-1200.webp 1200w, /assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-day-1200.jpg" srcset="/assets/renders/hero-day-1200.jpg 1200w, /assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="المطبخ في ضوء النهار" loading="lazy" width="2400" height="1350" />
+            </picture>
+            </div>
+            <span class="compare-label compare-label-a" aria-hidden="true">نهار</span>
+            <span class="compare-label compare-label-b" aria-hidden="true">مساء</span>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1"
+                   aria-label="قارن بين المطبخ في ضوء النهار وفي المساء" aria-valuetext="50% نهار" />
+          </div>
+          <figcaption class="compare-caption">تصوّر ثلاثي الأبعاد · المطبخ نفسه نهاراً ومساءً</figcaption>
+        </figure>
+      </div>
+      <div class="visualise-finish">
+        <div class="visualise-finish-text reveal-up">
+          <span class="eyebrow">التشطيب باختيارك</span>
+          <h3 class="h3">تصميم واحد.<br /><em>وتشطيبك أنت.</em></h3>
+          <p class="body-text">مطبخ الشيكر نفسه بثلاثة تشطيبات: دهان كريمي ناعم، وخشب الجوز الطبيعي، ولاكيه فحمي داكن. وقبل أن تقرّر، نعرض لك مطبخك أنت بكل تشطيب تفكّر فيه.</p>
+          <fieldset class="finish-picker">
+            <legend class="sr-only">اختر تشطيب الخزائن</legend>
+            <input type="radio" name="finish" id="finish-cream" value="cream" checked />
+            <label for="finish-cream"><span class="finish-swatch finish-swatch-cream" aria-hidden="true"></span>كريمي</label>
+            <input type="radio" name="finish" id="finish-walnut" value="walnut" />
+            <label for="finish-walnut"><span class="finish-swatch finish-swatch-walnut" aria-hidden="true"></span>جوز</label>
+            <input type="radio" name="finish" id="finish-charcoal" value="charcoal" />
+            <label for="finish-charcoal"><span class="finish-swatch finish-swatch-charcoal" aria-hidden="true"></span>فحمي</label>
+          </fieldset>
+        </div>
+        <figure class="compare-figure reveal-up">
+          <div class="finish-stage">
+            <picture class="finish-img finish-cream">
+              <source type="image/webp" srcset="/assets/renders/hero-day-1200.webp 1200w, /assets/renders/hero-day-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-day-1200.jpg" srcset="/assets/renders/hero-day-1200.jpg 1200w, /assets/renders/hero-day-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="مطبخ الشيكر بخزائن مدهونة باللون الكريمي ومقابض نحاسية" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <picture class="finish-img finish-walnut">
+              <source type="image/webp" srcset="/assets/renders/hero-walnut-1200.webp 1200w, /assets/renders/hero-walnut-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-walnut-1200.jpg" srcset="/assets/renders/hero-walnut-1200.jpg 1200w, /assets/renders/hero-walnut-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="المطبخ نفسه بخزائن من خشب الجوز ومقابض نحاسية" loading="lazy" width="2400" height="1350" />
+            </picture>
+            <picture class="finish-img finish-charcoal">
+              <source type="image/webp" srcset="/assets/renders/hero-charcoal-1200.webp 1200w, /assets/renders/hero-charcoal-2400.webp 2400w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img src="/assets/renders/hero-charcoal-1200.jpg" srcset="/assets/renders/hero-charcoal-1200.jpg 1200w, /assets/renders/hero-charcoal-2400.jpg 2400w" sizes="(min-width: 1024px) 70vw, 100vw" alt="المطبخ نفسه بخزائن لاكيه فحمية ومقابض نحاسية" loading="lazy" width="2400" height="1350" />
+            </picture>
+          </div>
+          <figcaption class="compare-caption">تصوّر ثلاثي الأبعاد · تشطيبات كريمي وجوز وفحمي</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Kitchens ─── -->
+  <section id="kitchens" class="section-kitchens">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="eyebrow">أنماط نصنعها</span>
+        <h2 class="h2">تصاميم <em>مطابخنا</em></h2>
+        <p class="section-sub">نرسم كل مطبخ لمساحة واحدة ولعائلة واحدة. وهذه هي الاتجاهات التي يبدأ منها أغلب عملائنا.</p>
+      </div>
+    </div>
+
+    <div class="kitchens-grid">
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Modern Mediterranean" aria-label="استفسر عن مطبخ متوسطي عصري">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=800&h=1000&q=80" alt="صنبور من النحاس المطفي فوق سطح حجري أبيض مع خزائن شيكر رمادية" loading="lazy" width="800" height="1000" />
+        </div>
+        <div class="kitchen-card-overlay">
+          <span class="kitchen-card-number">01</span>
+          <h3 class="kitchen-card-title">متوسطي عصري</h3>
+          <span class="kitchen-card-cta">استفسر <span aria-hidden="true">←</span></span>
+        </div>
+      </a>
+
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Classic White" aria-label="استفسر عن مطبخ أبيض كلاسيكي">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&h=1000&q=80" alt="مطبخ أبيض بالكامل بأرفف خشبية مفتوحة وجزيرة بيضاء" loading="lazy" width="800" height="1000" />
+        </div>
+        <div class="kitchen-card-overlay">
+          <span class="kitchen-card-number">02</span>
+          <h3 class="kitchen-card-title">أبيض كلاسيكي</h3>
+          <span class="kitchen-card-cta">استفسر <span aria-hidden="true">←</span></span>
+        </div>
+      </a>
+
+      <a href="#contact" class="kitchen-card card-reveal" data-style="Two-Tone Shaker" aria-label="استفسر عن مطبخ شيكر بلونين">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=800&h=1000&q=80" alt="خزائن سفلية فحمية ووحدات علوية بيضاء في مطبخ شيكر" loading="lazy" width="800" height="1000" />
+        </div>
+        <div class="kitchen-card-overlay">
+          <span class="kitchen-card-number">03</span>
+          <h3 class="kitchen-card-title">شيكر بلونين</h3>
+          <span class="kitchen-card-cta">استفسر <span aria-hidden="true">←</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="kitchens-cta reveal-up">
+      <a href="#contact" class="btn btn-gold">اطلب استشارة تصميم</a>
+    </div>
+  </section>
+
+  <!-- ─── Collections (Beyond the Kitchen) ─── -->
+  <section id="collections" class="section-collections">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="eyebrow">أكثر من مجرد مطابخ</span>
+        <h2 class="h2">ما بعد <em>المطبخ</em></h2>
+        <p class="section-sub">نقدّم الحِرفة نفسها لكل غرفة في بيتك.</p>
+      </div>
+
+      <ol class="collections-list">
+        <li class="collection-row reveal-up" id="dressing-rooms">
+          <span class="collection-num">01</span>
+          <h3 class="collection-title">دريسنج روم</h3>
+          <p class="collection-desc">غرف ملابس مصمّمة حول روتينك اليومي — كل علّاقة ورفّ ودُرج مدروس بعناية.</p>
+          <a href="#contact" class="collection-link" aria-label="استفسر عن الدريسنج روم">استفسر <span aria-hidden="true">←</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="wardrobes">
+          <span class="collection-num">02</span>
+          <h3 class="collection-title">دواليب الملابس</h3>
+          <p class="collection-desc">مساحات تخزين حسب الطلب بإضاءة مدمجة وتبطين ناعم، وإكسسوارات مختارة لتناسب بيتك.</p>
+          <a href="#contact" class="collection-link" aria-label="استفسر عن دواليب الملابس">استفسر <span aria-hidden="true">←</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="tv-units">
+          <span class="collection-num">03</span>
+          <h3 class="collection-title">وحدات التلفزيون</h3>
+          <p class="collection-desc">قطع لغرفة المعيشة تحدّد ملامح المكان — من الألواح المعلّقة إلى حوائط الميديا الكاملة.</p>
+          <a href="#contact" class="collection-link" aria-label="استفسر عن وحدات التلفزيون">استفسر <span aria-hidden="true">←</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="libraries">
+          <span class="collection-num">04</span>
+          <h3 class="collection-title">المكتبات المنزلية</h3>
+          <p class="collection-desc">أرفف من الأرض حتى السقف، وأركان للمذاكرة، وغرف قراءة تجعل كتبك محور المكان.</p>
+          <a href="#contact" class="collection-link" aria-label="استفسر عن المكتبات المنزلية">استفسر <span aria-hidden="true">←</span></a>
+        </li>
+        <li class="collection-row reveal-up" id="vanities">
+          <span class="collection-num">05</span>
+          <h3 class="collection-title">وحدات الحمّام</h3>
+          <p class="collection-desc">وحدات أحواض، وخزائن مرايا، وأثاث حمّام مصنوع ليتحمّل الماء والاستخدام اليومي.</p>
+          <a href="#contact" class="collection-link" aria-label="استفسر عن وحدات الحمّام">استفسر <span aria-hidden="true">←</span></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section id="process" class="section-process">
+    <div class="container">
+      <div class="section-header section-header-light reveal-up">
+        <span class="eyebrow eyebrow-gold">خطوات العمل</span>
+        <h2 class="h2 h2-light">كيف <em>نعمل</em></h2>
+        <p class="section-sub section-sub-light">من أول محادثة حتى التركيب النهائي — نتولّى كل خطوة بأنفسنا.</p>
+      </div>
+
+      <div class="process-layout">
+
+        <!-- Sticky panel: the current step, set large -->
+        <div class="process-image-panel" aria-hidden="true">
+          <div class="process-panel-stack">
+            <div class="process-panel-item active" data-step="1"><span class="ppi-num">01</span><span class="ppi-title">القياس</span></div>
+            <div class="process-panel-item" data-step="2"><span class="ppi-num">02</span><span class="ppi-title">التصميم</span></div>
+            <div class="process-panel-item" data-step="3"><span class="ppi-num">03</span><span class="ppi-title">التصوّر</span></div>
+            <div class="process-panel-item" data-step="4"><span class="ppi-num">04</span><span class="ppi-title">التصنيع</span></div>
+            <div class="process-panel-item" data-step="5"><span class="ppi-num">05</span><span class="ppi-title">التركيب</span></div>
+          </div>
+          <div class="process-progress"><span class="process-progress-bar"></span></div>
+          <div class="process-step-counter">
+            <span class="process-current">01</span><span class="process-total"> / 05</span>
+          </div>
+        </div>
+
+        <!-- Scrollable steps -->
+        <ol class="process-steps-list">
+
+          <li class="process-step active" data-step="1">
+            <div class="process-step-num" aria-hidden="true">01</div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">القياس في الموقع</h3>
+              <p class="process-step-desc">نزور مساحتك ونقيس كل حائط وسقف وزاوية بدقة — فهذا هو الأساس الذي يُبنى عليه كل مطبخ.</p>
+            </div>
+          </li>
+
+          <li class="process-step" data-step="2">
+            <div class="process-step-num" aria-hidden="true">02</div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">التصميم</h3>
+              <p class="process-step-desc">يرسم مصمّمونا المخططات ويطوّرونها، ثم يقدّمونها لك مفصّلة مع لوحات الخامات وفق ذوقك — فلا يتشابه مطبخان.</p>
+            </div>
+          </li>
+
+          <li class="process-step" data-step="3">
+            <div class="process-step-num" aria-hidden="true">03</div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">النمذجة ثلاثية الأبعاد</h3>
+              <p class="process-step-desc">صور واقعية تُريك مطبخك قبل قصّ أول لوح، لتوافق على كل تفصيلة.</p>
+            </div>
+          </li>
+
+          <li class="process-step" data-step="4">
+            <div class="process-step-num" aria-hidden="true">04</div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">التصنيع في مصنعنا</h3>
+              <p class="process-step-desc">نصنع كل خزانة ورفّ وسطح في مصنعنا الخاص بالقاهرة الجديدة، مع مراقبة الجودة من أول قصّة حتى التشطيب النهائي.</p>
+            </div>
+          </li>
+
+          <li class="process-step" data-step="5">
+            <div class="process-step-num" aria-hidden="true">05</div>
+            <div class="process-step-body">
+              <h3 class="process-step-title">التركيب</h3>
+              <p class="process-step-desc">يركّب فريقنا كل شيء بعناية. ننظّف المكان، ونشرح لك كل ميزة، ولا نغادر إلا وأنت راضٍ تماماً.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Portfolio ─── -->
+  <section id="portfolio" class="section-portfolio">
+    <div class="container portfolio-inner">
+      <div class="reveal-up">
+        <span class="eyebrow">أعمالنا</span>
+        <h2 class="h2">شاهد أحدث <em>أعمالنا المنفّذة</em></h2>
+        <p class="section-sub">ننشر المطابخ ودواليب الملابس ووحدات التلفزيون على إنستغرام فور تركيبها.</p>
+      </div>
+      <div class="reveal-up">
+        <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" class="btn btn-outline-dark">
+          تابعنا على <bdi dir="ltr">@otterkitchens.me</bdi> <span aria-hidden="true">↖</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ─── -->
+  <section id="contact" class="section-contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-info reveal-up">
+          <span class="eyebrow eyebrow-gold">تواصل معنا</span>
+          <h2 class="h2 h2-light">ابدأ <em>مشروعك</em></h2>
+          <p class="body-text body-text-light">
+            أخبرنا عن مساحتك، وسنرتّب لك استشارة مجانية في مكتبنا بالقاهرة الجديدة أو في منزلك.
+          </p>
+
+          <ul class="contact-details">
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>المكتب</strong>
+                <p>أرابيلا بلازا، التجمع الخامس، القاهرة الجديدة، مصر</p>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>الهاتف / واتساب</strong>
+                <p><a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a></p>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>البريد الإلكتروني</strong>
+                <p><a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a></p>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-social-links">
+                <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" class="contact-social-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                  <span>إنستغرام: <bdi dir="ltr">@otterkitchens.me</bdi></span>
+                </a>
+                <a href="https://www.facebook.com/otterkitchens.me" target="_blank" rel="noopener" class="contact-social-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <span>فيسبوك: <bdi dir="ltr">otterkitchens.me</bdi></span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-wrap reveal-up">
+          <!-- action/method make the form work even if JavaScript fails; JS upgrades it to an in-page submit -->
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xrejwdja" method="POST" novalidate>
+            <input type="hidden" name="page_language" value="Arabic" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">الاسم بالكامل <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="اسمك" autocomplete="name" required aria-describedby="name-error" />
+                <p class="field-error" id="name-error" hidden>من فضلك اكتب اسمك.</p>
+              </div>
+              <div class="form-group">
+                <label for="phone">رقم الهاتف / واتساب <span aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+20 1xx xxx xxxx" autocomplete="tel" required aria-describedby="phone-error" />
+                <p class="field-error" id="phone-error" hidden>من فضلك اكتب رقم هاتف أو واتساب.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" aria-describedby="email-error" />
+              <p class="field-error" id="email-error" hidden>من فضلك راجع البريد الإلكتروني.</p>
+            </div>
+            <fieldset class="form-group chips-fieldset" aria-describedby="project-error">
+              <legend>نوع المشروع <span aria-hidden="true">*</span> <span class="label-hint">(اختر كل ما ينطبق)</span></legend>
+              <div class="chips-group" id="projectChips">
+                <!-- Values stay in English so every enquiry arrives in the same words -->
+                <label class="chip"><input type="checkbox" name="project_type" value="Kitchen" /><span>مطبخ</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Dressing Room" /><span>دريسنج روم</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="TV Unit" /><span>وحدة تلفزيون</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Walk-in Wardrobe" /><span>دولاب ملابس</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Home Library" /><span>مكتبة منزلية</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Full Home" /><span>البيت بالكامل</span></label>
+                <label class="chip"><input type="checkbox" name="project_type" value="Other" /><span>أخرى</span></label>
+              </div>
+              <input type="hidden" name="project" id="projectHidden" />
+              <p class="field-error" id="project-error" hidden>من فضلك اختر نوع مشروع واحداً على الأقل.</p>
+            </fieldset>
+            <div class="form-group">
+              <label for="message">أخبرنا عن مشروعك</label>
+              <textarea id="message" name="message" rows="4" placeholder="صِف مساحتك، والستايل الذي تفضّله، والجدول الزمني..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-full" id="submitBtn">
+              <span class="btn-text">إرسال الرسالة</span>
+              <span class="btn-spinner" hidden aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </span>
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <p class="form-note">
+            تفضّل واتساب؟
+            <a href="https://wa.me/201041414146?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Otter%20Kitchens%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">راسلنا مباشرة ←</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ─── Footer ─── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo footer-logo" aria-label="Otter Kitchens، العودة إلى أعلى الصفحة">
+            <img src="/assets/logo.svg" alt="Otter Kitchens" class="nav-logo-img" width="108" height="52" loading="lazy" />
+          </a>
+          <p class="footer-tagline">تصميمات داخلية متوسطية حسب الطلب،<br />مصمّمة ومصنوعة في مصر.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/otterkitchens.me/" target="_blank" rel="noopener" aria-label="إنستغرام">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.facebook.com/otterkitchens.me" target="_blank" rel="noopener" aria-label="فيسبوك">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://wa.me/201041414146" target="_blank" rel="noopener" aria-label="واتساب">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">تصفّح</h2>
+          <ul class="footer-links">
+            <li><a href="#kitchens">المطابخ</a></li>
+            <li><a href="#dressing-rooms">دريسنج روم</a></li>
+            <li><a href="#tv-units">وحدات التلفزيون</a></li>
+            <li><a href="#portfolio">أعمالنا</a></li>
+            <li><a href="#about">من نحن</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">تواصل</h2>
+          <ul class="footer-links footer-contact-links">
+            <li><a href="tel:+201041414146"><bdi dir="ltr">+20 104 141 4146</bdi></a></li>
+            <li><a href="mailto:info@otterkitchens.com">info@otterkitchens.com</a></li>
+            <li>أرابيلا بلازا، القاهرة الجديدة، مصر</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> <bdi>Otter Kitchens</bdi>. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── WhatsApp Floating Button ─── -->
+  <a href="https://wa.me/201041414146?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Otter%20Kitchens%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="تحدّث معنا على واتساب">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-tooltip" aria-hidden="true">تحدّث معنا</span>
+  </a>
+
+  <!-- Libraries: pinned versions with integrity checks. The page works without them. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
